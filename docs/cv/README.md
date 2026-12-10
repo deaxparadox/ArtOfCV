@@ -85,24 +85,26 @@
 
 # Chapter 2: Image Fundamentals and Classical Computer Vision
 
+[Chapter 2 introduction and topic map (2.0)](QA-2.0-image-fundamentals-and-classical-cv.md)
+
 **What this chapter contains.** Before neural networks took over, vision was built from hand-designed steps: blur the image, find edges, locate corners, match them between photos, and recover geometry from the matches. This chapter teaches that toolbox in full. It matters for two reasons: many production systems still use these steps for preprocessing and calibration, and every deep-learning idea in later chapters (convolution, multi-scale features, keypoints, camera models) has its roots here. After the chapter, a reader can load an image, clean it, extract features, match two views, and calibrate a camera.
 
 ## 2.1 Digital Image Representation
 
 **Covers:** what an image is as data: pixel grids, number ranges, color models, file formats, and what is lost when the real world is sampled and stored.
 
-- 2.1.1 Pixels, resolution, aspect ratio
-- 2.1.2 Bit depth and dynamic range
-- 2.1.3 Color spaces: RGB, grayscale, HSV, YCbCr and when each is used
-- 2.1.4 Image formats and compression basics (lossy vs. lossless)
-- 2.1.5 Sampling and quantization (Nyquist intuition)
+- [2.1.1 Pixels, resolution, aspect ratio](QA-2.1.1-pixels-resolution-aspect-ratio.md)
+- [2.1.2 Bit depth and dynamic range](QA-2.1.2-bit-depth-and-dynamic-range.md)
+- [2.1.3 Color spaces: RGB, grayscale, HSV, YCbCr and when each is used](QA-2.1.3-color-spaces.md)
+- [2.1.4 Image formats and compression basics (lossy vs. lossless)](QA-2.1.4-image-formats-and-compression.md)
+- [2.1.5 Sampling and quantization (Nyquist intuition)](QA-2.1.5-sampling-and-quantization.md)
 
 ## 2.2 Image Processing Operations
 
 **Covers:** the basic operations that transform one image into another: sliding-window filters, noise removal, edge finding, shape cleanup, contrast fixes and multi-scale representations.
 
-- 2.2.1 Convolution as a sliding-window operation
-- 2.2.2 Common kernels: Gaussian/box blur, sharpen, edge
+- [2.2.1 Convolution as a sliding-window operation](QA-2.2.1-convolution-sliding-window.md)
+- [2.2.2 Common kernels: Gaussian/box blur, sharpen, edge](QA-2.2.2-common-kernels.md)
 - 2.2.3 Noise types (Gaussian, salt-and-pepper) and denoising filters (median, bilateral)
 - 2.2.4 Edge detection: Sobel/Prewitt gradients, the Canny algorithm
 - 2.2.5 Morphological operations: erosion, dilation, opening, closing
