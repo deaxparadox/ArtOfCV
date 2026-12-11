@@ -105,30 +105,30 @@
 
 - [2.2.1 Convolution as a sliding-window operation](QA-2.2.1-convolution-sliding-window.md)
 - [2.2.2 Common kernels: Gaussian/box blur, sharpen, edge](QA-2.2.2-common-kernels.md)
-- 2.2.3 Noise types (Gaussian, salt-and-pepper) and denoising filters (median, bilateral)
-- 2.2.4 Edge detection: Sobel/Prewitt gradients, the Canny algorithm
-- 2.2.5 Morphological operations: erosion, dilation, opening, closing
-- 2.2.6 Histogram equalization and contrast stretching
-- 2.2.7 Image pyramids (Gaussian, Laplacian): multi-scale representation
+- [2.2.3 Noise types (Gaussian, salt-and-pepper) and denoising filters (median, bilateral)](QA-2.2.3-noise-and-denoising.md)
+- [2.2.4 Edge detection: Sobel/Prewitt gradients, the Canny algorithm](QA-2.2.4-edge-detection.md)
+- [2.2.5 Morphological operations: erosion, dilation, opening, closing](QA-2.2.5-morphological-operations.md)
+- [2.2.6 Histogram equalization and contrast stretching](QA-2.2.6-histogram-equalization-contrast-stretching.md)
+- [2.2.7 Image pyramids (Gaussian, Laplacian): multi-scale representation](QA-2.2.7-image-pyramids.md)
 
 ## 2.3 Feature Detection and Description
 
 **Covers:** how to pick out stable, recognizable points in an image, describe them with numbers, match them across photos, and survive wrong matches.
 
-- 2.3.1 Harris corner detector
-- 2.3.2 SIFT: keypoint detection and descriptor
-- 2.3.3 Faster alternatives: SURF, ORB, FAST
-- 2.3.4 Feature matching: brute-force and FLANN
-- 2.3.5 RANSAC for robust outlier rejection
+- [2.3.1 Harris corner detector](QA-2.3.1-harris-corner-detector.md)
+- [2.3.2 SIFT: keypoint detection and descriptor](QA-2.3.2-sift.md)
+- [2.3.3 Faster alternatives: SURF, ORB, FAST](QA-2.3.3-surf-orb-fast.md)
+- [2.3.4 Feature matching: brute-force and FLANN](QA-2.3.4-feature-matching.md)
+- [2.3.5 RANSAC for robust outlier rejection](QA-2.3.5-ransac.md)
 
 ## 2.4 Geometric Vision
 
 **Covers:** the geometry of how a 3D world becomes a 2D photo, and how to reverse that: camera models, calibration, homographies, epipolar geometry, stereo and structure from motion.
 
-- 2.4.1 Pinhole camera model and projection equations
-- 2.4.2 Intrinsic vs. extrinsic camera parameters
-- 2.4.3 Lens distortion and camera calibration (checkerboard method)
-- 2.4.4 Homography estimation and image warping/stitching
+- [2.4.1 Pinhole camera model and projection equations](QA-2.4.1-pinhole-camera-model.md)
+- [2.4.2 Intrinsic vs. extrinsic camera parameters](QA-2.4.2-intrinsic-and-extrinsic-parameters.md)
+- [2.4.3 Lens distortion and camera calibration (checkerboard method)](QA-2.4.3-lens-distortion-and-calibration.md)
+- [2.4.4 Homography estimation and image warping/stitching](QA-2.4.4-homography-warping-stitching.md)
 - 2.4.5 Epipolar geometry: fundamental and essential matrices
 - 2.4.6 Stereo vision and disparity maps
 - 2.4.7 Structure from Motion: feature tracking, pose, triangulation
