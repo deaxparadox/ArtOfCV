@@ -94,5 +94,8 @@ Each subtopic has its own page. Links appear here as the pages are written.
 - [2.4.2 Intrinsic vs. extrinsic camera parameters](QA-2.4.2-intrinsic-and-extrinsic-parameters.md)
 - [2.4.3 Lens distortion and camera calibration (checkerboard method)](QA-2.4.3-lens-distortion-and-calibration.md)
 - [2.4.4 Homography estimation and image warping/stitching](QA-2.4.4-homography-warping-stitching.md)
+- [2.4.5 Epipolar geometry: fundamental and essential matrices](QA-2.4.5-epipolar-geometry.md)
+- [2.4.6 Stereo vision and disparity maps](QA-2.4.6-stereo-vision-and-disparity-maps.md)
+- [2.4.7 Structure from Motion: feature tracking, pose, triangulation](QA-2.4.7-structure-from-motion.md)
 
 Classical vision is a chain, not a menu: every step makes a promise about its output that the next step quietly depends on. Learning the chain in order is what lets you find the broken link when a photo goes wrong.

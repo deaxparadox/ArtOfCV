@@ -129,9 +129,9 @@
 - [2.4.2 Intrinsic vs. extrinsic camera parameters](QA-2.4.2-intrinsic-and-extrinsic-parameters.md)
 - [2.4.3 Lens distortion and camera calibration (checkerboard method)](QA-2.4.3-lens-distortion-and-calibration.md)
 - [2.4.4 Homography estimation and image warping/stitching](QA-2.4.4-homography-warping-stitching.md)
-- 2.4.5 Epipolar geometry: fundamental and essential matrices
-- 2.4.6 Stereo vision and disparity maps
-- 2.4.7 Structure from Motion: feature tracking, pose, triangulation
+- [2.4.5 Epipolar geometry: fundamental and essential matrices](QA-2.4.5-epipolar-geometry.md)
+- [2.4.6 Stereo vision and disparity maps](QA-2.4.6-stereo-vision-and-disparity-maps.md)
+- [2.4.7 Structure from Motion: feature tracking, pose, triangulation](QA-2.4.7-structure-from-motion.md)
 
 ---
 
@@ -141,23 +141,27 @@
 
 ## 3.1 Core ML Concepts
 
+[Study unit index](QA-3.1-core-ml-concepts.md).
+
 **Covers:** the vocabulary and discipline of machine learning: kinds of learning, data splits, overfitting, and the metrics used to judge results.
 
-- 3.1.1 Supervised vs. unsupervised vs. self-supervised learning
-- 3.1.2 Train/validation/test splits and cross-validation
-- 3.1.3 Overfitting, underfitting, regularization intuition
-- 3.1.4 Bias-variance tradeoff
-- 3.1.5 Evaluation metrics: accuracy, precision, recall, F1, ROC-AUC
-- 3.1.6 Reading a confusion matrix
+- [3.1.1 Supervised vs. unsupervised vs. self-supervised learning](QA-3.1.1-learning-paradigms.md)
+- [3.1.2 Train/validation/test splits and cross-validation](QA-3.1.2-train-validation-test-and-cross-validation.md)
+- [3.1.3 Overfitting, underfitting, regularization intuition](QA-3.1.3-overfitting-underfitting-and-regularization.md)
+- [3.1.4 Bias-variance tradeoff](QA-3.1.4-bias-variance-trade-off.md)
+- [3.1.5 Evaluation metrics: accuracy, precision, recall, F1, ROC-AUC](QA-3.1.5-evaluation-metrics.md)
+- [3.1.6 Reading a confusion matrix](QA-3.1.6-reading-a-confusion-matrix.md)
 
 ## 3.2 Classical ML Applied to Images
 
+[Study unit index](QA-3.2-classical-ml-applied-to-images.md).
+
 **Covers:** pre-deep-learning classifiers working on pixels or hand-made features, including the bag-of-visual-words pipeline that dominated image recognition before 2012.
 
-- 3.2.1 k-Nearest Neighbors on raw pixels/features
-- 3.2.2 Support Vector Machines: kernel trick intuition
-- 3.2.3 Decision trees and random forests (brief, for context)
-- 3.2.4 Bag-of-visual-words pipeline: clustering descriptors into a histogram
+- [3.2.1 k-Nearest Neighbors on raw pixels/features](QA-3.2.1-k-nearest-neighbors.md)
+- [3.2.2 Support Vector Machines: kernel trick intuition](QA-3.2.2-support-vector-machines.md)
+- [3.2.3 Decision trees and random forests (brief, for context)](QA-3.2.3-decision-trees-and-random-forests.md)
+- [3.2.4 Bag-of-visual-words pipeline: clustering descriptors into a histogram](QA-3.2.4-bag-of-visual-words.md)
 
 ## 3.3 Neural Network Basics
 
