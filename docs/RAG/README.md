@@ -29,66 +29,66 @@
 
 ### Chapter 1: Large Language Models, Seen from a RAG Builder's Chair
 
-- What an LLM actually does: next-token prediction, tokens vs words, tokenizers
-- Parametric knowledge (what is baked into weights) vs non-parametric knowledge (what is fetched at query time)
-- Why models hallucinate, why knowledge goes stale (training cutoff), why private data is invisible to a base model
-- Context window: what it is, what fills it (system prompt, history, retrieved text, output), and why "effective" context can be shorter than the advertised one
-- Prompts: system vs user vs assistant roles, few-shot examples, instructions that constrain answers to supplied text
-- Sampling controls: temperature, top-p, max output tokens, stop sequences
-- Structured outputs (JSON mode, schema-constrained decoding) and why RAG pipelines depend on them
-- Tool / function calling as the bridge between a model and a retriever
-- Streaming, latency components (time to first token vs total), token-based pricing
-- Prompt caching: what it is and why it matters for RAG cost
-- Model families and sizes: large vs small models, open-weight vs hosted APIs, reasoning models
+- **1.1** What an LLM actually does: next-token prediction, tokens vs words, tokenizers
+- **1.2** Parametric knowledge (what is baked into weights) vs non-parametric knowledge (what is fetched at query time)
+- **1.3** Why models hallucinate, why knowledge goes stale (training cutoff), why private data is invisible to a base model
+- **1.4** Context window: what it is, what fills it (system prompt, history, retrieved text, output), and why "effective" context can be shorter than the advertised one
+- **1.5** Prompts: system vs user vs assistant roles, few-shot examples, instructions that constrain answers to supplied text
+- **1.6** Sampling controls: temperature, top-p, max output tokens, stop sequences
+- **1.7** Structured outputs (JSON mode, schema-constrained decoding) and why RAG pipelines depend on them
+- **1.8** Tool / function calling as the bridge between a model and a retriever
+- **1.9** Streaming, latency components (time to first token vs total), token-based pricing
+- **1.10** Prompt caching: what it is and why it matters for RAG cost
+- **1.11** Model families and sizes: large vs small models, open-weight vs hosted APIs, reasoning models
 
 ### Chapter 2: Working with LLM and Data APIs (Language-Agnostic Engineering Basics)
 
-- HTTP APIs, JSON, authentication keys, environment variables and secret handling
-- Request lifecycle for a chat/completions call; streaming responses
-- Rate limits, retries with exponential backoff and jitter, timeouts, idempotency
-- Token counting and budgeting in code
-- Schema validation of model outputs (typed models, validation libraries)
-- Async and batch calls; concurrency limits
-- Notebooks vs scripts vs services; project layout, dependency management, version control for prompts and configs
-- Reproducibility: pinning model versions, seeds, logging inputs and outputs
+- **2.1** HTTP APIs, JSON, authentication keys, environment variables and secret handling
+- **2.2** Request lifecycle for a chat/completions call; streaming responses
+- **2.3** Rate limits, retries with exponential backoff and jitter, timeouts, idempotency
+- **2.4** Token counting and budgeting in code
+- **2.5** Schema validation of model outputs (typed models, validation libraries)
+- **2.6** Async and batch calls; concurrency limits
+- **2.7** Notebooks vs scripts vs services; project layout, dependency management, version control for prompts and configs
+- **2.8** Reproducibility: pinning model versions, seeds, logging inputs and outputs
 
 ### Chapter 3: Information Retrieval Basics (Search Before Vectors)
 
-- The retrieval problem: corpus, document, query, relevance, ranking
-- Tokenization, normalization, stop words, stemming vs lemmatization
-- The inverted index: postings lists, how keyword search is fast
-- Boolean retrieval, term frequency, inverse document frequency (TF-IDF)
-- BM25: why it improves on TF-IDF (term saturation, document length normalization)
-- Precision, recall, and the precision-recall trade-off in plain language
-- Ranked retrieval vs set retrieval; top-k
-- Strengths and blind spots of lexical search (exact IDs and error codes vs synonyms and paraphrase)
-- Classic search engines and their role as retrievers inside RAG
+- **3.1** The retrieval problem: corpus, document, query, relevance, ranking
+- **3.2** Tokenization, normalization, stop words, stemming vs lemmatization
+- **3.3** The inverted index: postings lists, how keyword search is fast
+- **3.4** Boolean retrieval, term frequency, inverse document frequency (TF-IDF)
+- **3.5** BM25: why it improves on TF-IDF (term saturation, document length normalization)
+- **3.6** Precision, recall, and the precision-recall trade-off in plain language
+- **3.7** Ranked retrieval vs set retrieval; top-k
+- **3.8** Strengths and blind spots of lexical search (exact IDs and error codes vs synonyms and paraphrase)
+- **3.9** Classic search engines and their role as retrievers inside RAG
 
 ### Chapter 4: Embeddings and Vector Space
 
-- From words to vectors: the idea of meaning as geometry
-- Evolution: count vectors, word embeddings, sentence/passage embeddings from transformers
-- Similarity measures: cosine similarity, dot product, Euclidean distance; normalization and when each is equivalent
-- Bi-encoders vs cross-encoders (and why the first retrieves while the second reranks)
-- How embedding models are trained: contrastive learning, positive and negative pairs, hard negatives
-- Dense vs sparse vs multi-vector representations
-- Embedding dimensionality, Matryoshka-style truncation, quantized embeddings
-- Multilingual and multimodal embeddings (text, image, audio, code)
-- Benchmarks for embedding quality (MTEB and its limits for retrieval-specific behaviour)
-- Known limits: out-of-domain drift, negation, numbers, exact identifiers, embedding inversion
+- **4.1** From words to vectors: the idea of meaning as geometry
+- **4.2** Evolution: count vectors, word embeddings, sentence/passage embeddings from transformers
+- **4.3** Similarity measures: cosine similarity, dot product, Euclidean distance; normalization and when each is equivalent
+- **4.4** Bi-encoders vs cross-encoders (and why the first retrieves while the second reranks)
+- **4.5** How embedding models are trained: contrastive learning, positive and negative pairs, hard negatives
+- **4.6** Dense vs sparse vs multi-vector representations
+- **4.7** Embedding dimensionality, Matryoshka-style truncation, quantized embeddings
+- **4.8** Multilingual and multimodal embeddings (text, image, audio, code)
+- **4.9** Benchmarks for embedding quality (MTEB and its limits for retrieval-specific behaviour)
+- **4.10** Known limits: out-of-domain drift, negation, numbers, exact identifiers, embedding inversion
 
 ### Chapter 5: What RAG Is, and What It Is Not
 
-- The definition: coupling a generator with a non-parametric retrieval module so answers are conditioned on fetched evidence
-- The probabilistic view: answer likelihood as a sum over retrieved documents (P(y|x) = Σ P(y|x,d)·P(d|x))
-- The three core modules: retriever, (optional) augmentation/organizer, generator
-- Origins: retrieval-augmented language models in research (REALM, the original RAG paper, RETRO) and how they differ from today's prompt-based RAG
-- Why RAG: factual grounding, freshness, traceability/citations, private data, no retraining for each update
-- RAG vs fine-tuning vs long-context prompting vs tool use vs plain search: a decision table
-- Paradigm progression: Naive RAG → Advanced RAG (pre-retrieval, retrieval, post-retrieval optimization) → Modular RAG → Graph RAG → Agentic RAG
-- The workflow phases: indexing, search/retrieval, prompting/augmentation, generation
-- When *not* to use RAG
-- Reading the map: how this book's parts line up with the pipeline
+- **5.1** The definition: coupling a generator with a non-parametric retrieval module so answers are conditioned on fetched evidence
+- **5.2** The probabilistic view: answer likelihood as a sum over retrieved documents (P(y|x) = Σ P(y|x,d)·P(d|x))
+- **5.3** The three core modules: retriever, (optional) augmentation/organizer, generator
+- **5.4** Origins: retrieval-augmented language models in research (REALM, the original RAG paper, RETRO) and how they differ from today's prompt-based RAG
+- **5.5** Why RAG: factual grounding, freshness, traceability/citations, private data, no retraining for each update
+- **5.6** RAG vs fine-tuning vs long-context prompting vs tool use vs plain search: a decision table
+- **5.7** Paradigm progression: Naive RAG → Advanced RAG (pre-retrieval, retrieval, post-retrieval optimization) → Modular RAG → Graph RAG → Agentic RAG
+- **5.8** The workflow phases: indexing, search/retrieval, prompting/augmentation, generation
+- **5.9** When *not* to use RAG
+- **5.10** Reading the map: how this book's parts line up with the pipeline
 
 ---
 
@@ -96,86 +96,86 @@
 
 ### Chapter 6: Data Sources and Ingestion
 
-- Source types: PDFs, HTML/web pages, Office files, wikis, tickets, chat logs, email, code repositories, databases, APIs, audio/video transcripts
-- Connectors, crawlers, and sync strategies (full vs incremental)
-- Parsing: text-layer extraction vs OCR vs layout-aware parsing; tables, headers/footers, multi-column pages, figures
-- Cleaning: boilerplate removal, encoding problems, de-duplication and near-duplicate detection
-- Document identity: stable IDs, versions, source URLs, timestamps
-- Quality gates: what to reject at the door, ingestion logs, quarantine for bad files
-- Why "garbage in, garbage retrieved" is the dominant failure in practice
+- **6.1** Source types: PDFs, HTML/web pages, Office files, wikis, tickets, chat logs, email, code repositories, databases, APIs, audio/video transcripts
+- **6.2** Connectors, crawlers, and sync strategies (full vs incremental)
+- **6.3** Parsing: text-layer extraction vs OCR vs layout-aware parsing; tables, headers/footers, multi-column pages, figures
+- **6.4** Cleaning: boilerplate removal, encoding problems, de-duplication and near-duplicate detection
+- **6.5** Document identity: stable IDs, versions, source URLs, timestamps
+- **6.6** Quality gates: what to reject at the door, ingestion logs, quarantine for bad files
+- **6.7** Why "garbage in, garbage retrieved" is the dominant failure in practice
 
 ### Chapter 7: Chunking
 
-- Why chunk at all: embedding input limits, retrieval granularity, noise vs context
-- Strategies: fixed-size, recursive/separator-based, sentence-based, token-aware, semantic (breakpoint-based), structure-aware (headings, sections, tables), hierarchical (parent-child), proposition-level, late chunking
-- Chunk size and overlap trade-offs; how optimal size depends on dataset and embedding model
-- Chunks with lost context: the "which company, which quarter?" problem
-- Chunk enrichment: titles, section paths, summaries, generated context (preview of Chapter 18)
-- Chunking tables, code, slides, transcripts, and conversational data
-- Measuring chunking quality: recall vs wasted tokens
-- Common mistakes: blind character cuts, ignoring document structure
+- **7.1** Why chunk at all: embedding input limits, retrieval granularity, noise vs context
+- **7.2** Strategies: fixed-size, recursive/separator-based, sentence-based, token-aware, semantic (breakpoint-based), structure-aware (headings, sections, tables), hierarchical (parent-child), proposition-level, late chunking
+- **7.3** Chunk size and overlap trade-offs; how optimal size depends on dataset and embedding model
+- **7.4** Chunks with lost context: the "which company, which quarter?" problem
+- **7.5** Chunk enrichment: titles, section paths, summaries, generated context (preview of Chapter 18)
+- **7.6** Chunking tables, code, slides, transcripts, and conversational data
+- **7.7** Measuring chunking quality: recall vs wasted tokens
+- **7.8** Common mistakes: blind character cuts, ignoring document structure
 
 ### Chapter 8: Metadata, Schema, and Index Design
 
-- What to store with each chunk: text, source, section, page, author, date, language, doc type, version, permissions
-- Chunk lineage: chunk → parent section → document
-- Metadata for filtering vs metadata for display vs metadata for ranking
-- Designing for access patterns: which filters will queries need?
-- Handling updates and deletes: chunk IDs, tombstones, re-indexing
-- Namespaces, collections, and multi-index layouts
+- **8.1** What to store with each chunk: text, source, section, page, author, date, language, doc type, version, permissions
+- **8.2** Chunk lineage: chunk → parent section → document
+- **8.3** Metadata for filtering vs metadata for display vs metadata for ranking
+- **8.4** Designing for access patterns: which filters will queries need?
+- **8.5** Handling updates and deletes: chunk IDs, tombstones, re-indexing
+- **8.6** Namespaces, collections, and multi-index layouts
 
 ### Chapter 9: Embedding Models in Practice
 
-- Choosing a model: quality, dimension, context length, language coverage, latency, cost, licence
-- Hosted API vs open-weight self-hosted models
-- Query vs document encoding (asymmetric search, instruction/prefix conventions)
-- Batch embedding at scale; caching embeddings; handling rate limits
-- Evaluating candidates on *your* data rather than only on public leaderboards
-- Domain adaptation and fine-tuning embeddings (preview of Chapter 27)
-- Long-context embedders and what they change about chunking
-- Model upgrades: why changing the embedding model means re-embedding the corpus, and how to migrate safely
+- **9.1** Choosing a model: quality, dimension, context length, language coverage, latency, cost, licence
+- **9.2** Hosted API vs open-weight self-hosted models
+- **9.3** Query vs document encoding (asymmetric search, instruction/prefix conventions)
+- **9.4** Batch embedding at scale; caching embeddings; handling rate limits
+- **9.5** Evaluating candidates on *your* data rather than only on public leaderboards
+- **9.6** Domain adaptation and fine-tuning embeddings (preview of Chapter 27)
+- **9.7** Long-context embedders and what they change about chunking
+- **9.8** Model upgrades: why changing the embedding model means re-embedding the corpus, and how to migrate safely
 
 ### Chapter 10: Vector Stores and Approximate Nearest-Neighbour Search
 
-- Exact (brute-force) search and why it stops scaling
-- ANN index families: graph-based (HNSW), inverted-file (IVF), product quantization, disk-based approaches
-- The recall–latency–memory triangle and the tuning knobs that control it
-- Quantization: scalar, product, binary; effect on accuracy and cost
-- Filtered search: pre-filter vs post-filter vs integrated filtering, and why filters can hurt ANN recall
-- Dedicated vector databases vs vector extensions in general-purpose databases vs search engines with vector support
-- Support for hybrid search, multi-vector (late-interaction) data, and sparse vectors
-- Operations: updates, deletes, replication, sharding, backups
-- Selection checklist for a team starting out
+- **10.1** Exact (brute-force) search and why it stops scaling
+- **10.2** ANN index families: graph-based (HNSW), inverted-file (IVF), product quantization, disk-based approaches
+- **10.3** The recall–latency–memory triangle and the tuning knobs that control it
+- **10.4** Quantization: scalar, product, binary; effect on accuracy and cost
+- **10.5** Filtered search: pre-filter vs post-filter vs integrated filtering, and why filters can hurt ANN recall
+- **10.6** Dedicated vector databases vs vector extensions in general-purpose databases vs search engines with vector support
+- **10.7** Support for hybrid search, multi-vector (late-interaction) data, and sparse vectors
+- **10.8** Operations: updates, deletes, replication, sharding, backups
+- **10.9** Selection checklist for a team starting out
 
 ### Chapter 11: Retrieval Fundamentals
 
-- The query path: embed the query → search → return top-k with scores
-- Choosing k; similarity thresholds; "no good match" detection
-- Diversity: maximal marginal relevance (MMR) and de-duplication
-- Metadata filters in the query path
-- Returning chunks vs expanding to neighbours or parent sections
-- Latency budget of the retrieval stage
+- **11.1** The query path: embed the query → search → return top-k with scores
+- **11.2** Choosing k; similarity thresholds; "no good match" detection
+- **11.3** Diversity: maximal marginal relevance (MMR) and de-duplication
+- **11.4** Metadata filters in the query path
+- **11.5** Returning chunks vs expanding to neighbours or parent sections
+- **11.6** Latency budget of the retrieval stage
 
 ### Chapter 12: Prompt Construction and Generation
 
-- Assembling context: ordering, separators, source labels, token budget
-- Instructing the model to answer only from context, and to say when the context is insufficient
-- Citations: numbering sources, quote-vs-paraphrase policies, linking back to documents
-- Position effects in long contexts and why placement matters
-- Multi-turn chat: carrying history without drowning the retrieved evidence
-- Output formats: free text, structured JSON, answer + sources
-- Handling conflicting or duplicated passages
-- Streaming answers while retrieval is still finishing
-- Using prompt caching to cut cost for stable prefixes
+- **12.1** Assembling context: ordering, separators, source labels, token budget
+- **12.2** Instructing the model to answer only from context, and to say when the context is insufficient
+- **12.3** Citations: numbering sources, quote-vs-paraphrase policies, linking back to documents
+- **12.4** Position effects in long contexts and why placement matters
+- **12.5** Multi-turn chat: carrying history without drowning the retrieved evidence
+- **12.6** Output formats: free text, structured JSON, answer + sources
+- **12.7** Handling conflicting or duplicated passages
+- **12.8** Streaming answers while retrieval is still finishing
+- **12.9** Using prompt caching to cut cost for stable prefixes
 
 ### Chapter 13: Your First End-to-End RAG System
 
-- Toy version: a few documents, in-memory search, one prompt
-- Wiring the pipeline: ingest → chunk → embed → index → retrieve → prompt → generate
-- Framework vs no-framework builds; orchestration libraries (LangChain, LlamaIndex, LangGraph, and others — current feature sets to be checked at writing time)
-- A minimal test harness: ten questions with known answers
-- The first failure autopsy: reading what was retrieved before blaming the model
-- Where Naive RAG breaks: poor recall, low precision, context fragmentation, multi-hop questions (the motivation for Part 2)
+- **13.1** Toy version: a few documents, in-memory search, one prompt
+- **13.2** Wiring the pipeline: ingest → chunk → embed → index → retrieve → prompt → generate
+- **13.3** Framework vs no-framework builds; orchestration libraries (LangChain, LlamaIndex, LangGraph, and others — current feature sets to be checked at writing time)
+- **13.4** A minimal test harness: ten questions with known answers
+- **13.5** The first failure autopsy: reading what was retrieved before blaming the model
+- **13.6** Where Naive RAG breaks: poor recall, low precision, context fragmentation, multi-hop questions (the motivation for Part 2)
 
 ---
 
@@ -183,109 +183,109 @@
 
 ### Chapter 14: Query Transformation and Routing
 
-- Why user queries are bad search queries: vague, conversational, multi-part
-- Query rewriting and conversational query condensation (making a follow-up standalone)
-- Query expansion and multi-query generation with result fusion
-- HyDE (hypothetical document embeddings) and when it helps or hurts
-- Step-back prompting and query abstraction
-- Query decomposition for multi-part and multi-hop questions
-- Self-querying / text-to-filter: turning natural language into metadata filters
-- Routing: which index, which retriever, which source, or no retrieval at all
-- Query-complexity classifiers and lightweight routers
-- Cost and latency of query-side LLM calls
+- **14.1** Why user queries are bad search queries: vague, conversational, multi-part
+- **14.2** Query rewriting and conversational query condensation (making a follow-up standalone)
+- **14.3** Query expansion and multi-query generation with result fusion
+- **14.4** HyDE (hypothetical document embeddings) and when it helps or hurts
+- **14.5** Step-back prompting and query abstraction
+- **14.6** Query decomposition for multi-part and multi-hop questions
+- **14.7** Self-querying / text-to-filter: turning natural language into metadata filters
+- **14.8** Routing: which index, which retriever, which source, or no retrieval at all
+- **14.9** Query-complexity classifiers and lightweight routers
+- **14.10** Cost and latency of query-side LLM calls
 
 ### Chapter 15: Sparse, Dense, and Hybrid Retrieval
 
-- Sparse lexical retrieval (BM25) vs dense semantic retrieval: complementary failure modes
-- Learned sparse representations `[Unverified]` (verify specific model names when writing the chapter)
-- Hybrid search: running both and merging
-- Rank fusion: reciprocal rank fusion (RRF), weighted score fusion, score normalization problems
-- Tuning the dense/sparse balance
-- Contextual BM25 (preview of Chapter 18)
-- Multi-stage retrieval: wide first stage, narrow later stages
-- Evaluating hybrid vs single-method retrieval on your own data
+- **15.1** Sparse lexical retrieval (BM25) vs dense semantic retrieval: complementary failure modes
+- **15.2** Learned sparse representations `[Unverified]` (verify specific model names when writing the chapter)
+- **15.3** Hybrid search: running both and merging
+- **15.4** Rank fusion: reciprocal rank fusion (RRF), weighted score fusion, score normalization problems
+- **15.5** Tuning the dense/sparse balance
+- **15.6** Contextual BM25 (preview of Chapter 18)
+- **15.7** Multi-stage retrieval: wide first stage, narrow later stages
+- **15.8** Evaluating hybrid vs single-method retrieval on your own data
 
 ### Chapter 16: Reranking and Context Refinement
 
-- Bi-encoder first stage vs cross-encoder reranking: what "jointly attends to query and passage" buys
-- LLM-based rerankers (pointwise, pairwise, listwise)
-- Typical funnel: retrieve a wide candidate set, rerank to a small final set
-- Context filtering and compression: dropping irrelevant sentences, summarizing passages
-- Post-retrieval de-duplication and diversification
-- Reordering for the generator
-- Cost/latency/quality trade-offs and when reranking is not worth it
+- **16.1** Bi-encoder first stage vs cross-encoder reranking: what "jointly attends to query and passage" buys
+- **16.2** LLM-based rerankers (pointwise, pairwise, listwise)
+- **16.3** Typical funnel: retrieve a wide candidate set, rerank to a small final set
+- **16.4** Context filtering and compression: dropping irrelevant sentences, summarizing passages
+- **16.5** Post-retrieval de-duplication and diversification
+- **16.6** Reordering for the generator
+- **16.7** Cost/latency/quality trade-offs and when reranking is not worth it
 
 ### Chapter 17: Late Interaction and Multi-Vector Retrieval
 
-- ColBERT: one vector per token, MaxSim scoring, offline document encoding with fine-grained online matching
-- Why late interaction sits between bi-encoders and cross-encoders
-- Storage and memory costs; compression and pooling tricks
-- Vector-database support challenges for multi-vector data
-- Two-stage designs: cheap single-vector first stage, late-interaction second stage
-- Extending late interaction to images and pages (preview of Chapter 22)
+- **17.1** ColBERT: one vector per token, MaxSim scoring, offline document encoding with fine-grained online matching
+- **17.2** Why late interaction sits between bi-encoders and cross-encoders
+- **17.3** Storage and memory costs; compression and pooling tricks
+- **17.4** Vector-database support challenges for multi-vector data
+- **17.5** Two-stage designs: cheap single-vector first stage, late-interaction second stage
+- **17.6** Extending late interaction to images and pages (preview of Chapter 22)
 
 ### Chapter 18: Contextual Retrieval
 
-- The problem: a chunk that does not say which company, product, or time period it belongs to
-- Contextual Embeddings: a short, LLM-generated, chunk-specific preamble (on the order of tens of tokens) prepended before embedding
-- Contextual BM25: the same preamble used when building the keyword index
-- Published results: retrieval failure reduced by 35% (embeddings only), 49% (with BM25), 67% (with reranking added) in Anthropic's reported tests
-- Using prompt caching to make per-chunk context generation affordable
-- Implementation considerations: chunk boundaries, embedding model choice, custom context prompts, number of chunks passed to the generator
-- When a simple long prompt is better than building an index
-- Comparison with chunk summaries, titles, and hypothetical-question indexing
+- **18.1** The problem: a chunk that does not say which company, product, or time period it belongs to
+- **18.2** Contextual Embeddings: a short, LLM-generated, chunk-specific preamble (on the order of tens of tokens) prepended before embedding
+- **18.3** Contextual BM25: the same preamble used when building the keyword index
+- **18.4** Published results: retrieval failure reduced by 35% (embeddings only), 49% (with BM25), 67% (with reranking added) in Anthropic's reported tests
+- **18.5** Using prompt caching to make per-chunk context generation affordable
+- **18.6** Implementation considerations: chunk boundaries, embedding model choice, custom context prompts, number of chunks passed to the generator
+- **18.7** When a simple long prompt is better than building an index
+- **18.8** Comparison with chunk summaries, titles, and hypothetical-question indexing
 
 ### Chapter 19: Hierarchical, Tree-Based, and Multi-Granularity Retrieval
 
-- Small-to-big / parent-document retrieval
-- Multi-level indexes: document summaries → section summaries → chunks
-- Tree-structured retrieval (RAPTOR-style recursive summarization)
-- Document-structure-aware navigation (headings, tables of contents)
-- Choosing granularity per query type
-- Index-time cost vs query-time benefit
+- **19.1** Small-to-big / parent-document retrieval
+- **19.2** Multi-level indexes: document summaries → section summaries → chunks
+- **19.3** Tree-structured retrieval (RAPTOR-style recursive summarization)
+- **19.4** Document-structure-aware navigation (headings, tables of contents)
+- **19.5** Choosing granularity per query type
+- **19.6** Index-time cost vs query-time benefit
 
 ### Chapter 20: Structured Data, Tables, and Multi-Source Retrieval
 
-- Retrieval over relational data: text-to-SQL as a retriever
-- Tables inside documents: serialization choices, row/column retrieval
-- Knowledge bases, APIs, and search engines as heterogeneous sources
-- Source routing and federated retrieval; merging results from different systems
-- Combining structured and unstructured evidence in one answer
-- Guardrails for generated queries (read-only access, validation, timeouts)
+- **20.1** Retrieval over relational data: text-to-SQL as a retriever
+- **20.2** Tables inside documents: serialization choices, row/column retrieval
+- **20.3** Knowledge bases, APIs, and search engines as heterogeneous sources
+- **20.4** Source routing and federated retrieval; merging results from different systems
+- **20.5** Combining structured and unstructured evidence in one answer
+- **20.6** Guardrails for generated queries (read-only access, validation, timeouts)
 
 ### Chapter 21: GraphRAG
 
-- Why flat chunk retrieval struggles: relationships across documents, global "what are the main themes?" questions, multi-hop reasoning
-- The three-stage workflow: Graph-Based Indexing → Graph-Guided Retrieval → Graph-Enhanced Generation
-- Building graphs from text: entity and relation extraction, triples, deduplication/entity resolution
-- Graph structures: knowledge graphs, document graphs, hierarchical/community graphs
-- Community detection and community summaries for query-focused summarization
-- Retrieval over graphs: entity linking, neighbourhood expansion, path and subgraph retrieval, graph traversal, embedding-based matching, graph neural network encoders
-- Integrating graph evidence into prompts: serializing nodes, triples, paths, subgraphs
-- Graph databases and query languages (what to review when writing)
-- Domain-specific GraphRAG (biomedical, enterprise, scientific)
-- Costs: LLM calls at indexing time, graph maintenance, update difficulty
-- Benchmarks and when GraphRAG is overkill
+- **21.1** Why flat chunk retrieval struggles: relationships across documents, global "what are the main themes?" questions, multi-hop reasoning
+- **21.2** The three-stage workflow: Graph-Based Indexing → Graph-Guided Retrieval → Graph-Enhanced Generation
+- **21.3** Building graphs from text: entity and relation extraction, triples, deduplication/entity resolution
+- **21.4** Graph structures: knowledge graphs, document graphs, hierarchical/community graphs
+- **21.5** Community detection and community summaries for query-focused summarization
+- **21.6** Retrieval over graphs: entity linking, neighbourhood expansion, path and subgraph retrieval, graph traversal, embedding-based matching, graph neural network encoders
+- **21.7** Integrating graph evidence into prompts: serializing nodes, triples, paths, subgraphs
+- **21.8** Graph databases and query languages (what to review when writing)
+- **21.9** Domain-specific GraphRAG (biomedical, enterprise, scientific)
+- **21.10** Costs: LLM calls at indexing time, graph maintenance, update difficulty
+- **21.11** Benchmarks and when GraphRAG is overkill
 
 ### Chapter 22: Multimodal RAG
 
-- Documents are visual: tables, figures, layout, fonts
-- Pipeline approach: OCR + layout parsing + captioning, then text retrieval
-- Vision-language approach: embedding page images directly (ColPali-style multi-vector page embeddings; the ViDoRe benchmark)
-- Cross-modal embeddings (CLIP-style) for image, audio, and text in one space
-- Retrieval for images, charts, video, audio, and code
-- Passing images to multimodal generators; grounding answers in figures
-- Indexing cost, storage, latency
-- Security: multimodal embedding poisoning (preview of Chapter 51)
+- **22.1** Documents are visual: tables, figures, layout, fonts
+- **22.2** Pipeline approach: OCR + layout parsing + captioning, then text retrieval
+- **22.3** Vision-language approach: embedding page images directly (ColPali-style multi-vector page embeddings; the ViDoRe benchmark)
+- **22.4** Cross-modal embeddings (CLIP-style) for image, audio, and text in one space
+- **22.5** Retrieval for images, charts, video, audio, and code
+- **22.6** Passing images to multimodal generators; grounding answers in figures
+- **22.7** Indexing cost, storage, latency
+- **22.8** Security: multimodal embedding poisoning (preview of Chapter 51)
 
 ### Chapter 23: Long Context, Memory, and RAG Together
 
-- RAG vs long-context prompting: accuracy, cost, latency, and where each wins
-- Routing between RAG and long context based on model confidence (self-route style)
-- Context compression and selective inclusion
-- "Retrieve well, then decide how much context the model needs"
-- Caching strategies when documents are stable
-- Conversation memory vs document retrieval
+- **23.1** RAG vs long-context prompting: accuracy, cost, latency, and where each wins
+- **23.2** Routing between RAG and long context based on model confidence (self-route style)
+- **23.3** Context compression and selective inclusion
+- **23.4** "Retrieve well, then decide how much context the model needs"
+- **23.5** Caching strategies when documents are stable
+- **23.6** Conversation memory vs document retrieval
 
 ---
 
@@ -293,50 +293,50 @@
 
 ### Chapter 24: Grounding, Citations, and Attribution
 
-- Faithfulness (supported by context) vs correctness (true in the world): they are different
-- Attribution methods: inline citations, quote extraction, sentence-level source links
-- Citation precision and recall
-- Post-hoc verification of answers against retrieved evidence
-- Abstention: when to say "I don't know"
-- Designing UIs that let users verify sources
+- **24.1** Faithfulness (supported by context) vs correctness (true in the world): they are different
+- **24.2** Attribution methods: inline citations, quote extraction, sentence-level source links
+- **24.3** Citation precision and recall
+- **24.4** Post-hoc verification of answers against retrieved evidence
+- **24.5** Abstention: when to say "I don't know"
+- **24.6** Designing UIs that let users verify sources
 
 ### Chapter 25: Self-Reflective and Corrective RAG
 
-- Self-RAG: reflection tokens deciding whether to retrieve, whether passages are relevant, whether the output is supported
-- CRAG (Corrective RAG): a lightweight retrieval evaluator that triggers query rewriting or web search when retrieval is poor
-- FLARE-style active retrieval: generation probabilities as retrieval triggers
-- Adaptive-RAG: routing by query complexity among no-retrieval, single-step, and multi-step strategies
-- Loop-based, route-based, tree-based, and hybrid-modular designs
-- Cost and latency of reflection loops; bounding the number of iterations
+- **25.1** Self-RAG: reflection tokens deciding whether to retrieve, whether passages are relevant, whether the output is supported
+- **25.2** CRAG (Corrective RAG): a lightweight retrieval evaluator that triggers query rewriting or web search when retrieval is poor
+- **25.3** FLARE-style active retrieval: generation probabilities as retrieval triggers
+- **25.4** Adaptive-RAG: routing by query complexity among no-retrieval, single-step, and multi-step strategies
+- **25.5** Loop-based, route-based, tree-based, and hybrid-modular designs
+- **25.6** Cost and latency of reflection loops; bounding the number of iterations
 
 ### Chapter 26: Reasoning-Augmented Retrieval
 
-- Interleaving thinking and searching: iterative and multi-hop retrieval
-- Prompt-based approaches (ReAct, Self-Ask) and function-calling approaches
-- Retrieval inside the reasoning trace (Search-o1 style)
-- Reinforcement-learning-trained search behaviour (Search-R1, R1-Searcher, ReSearch, DeepResearcher)
-- Self-evaluation steps that judge whether evidence is sufficient
-- Tree-search approaches (MCTS-RAG)
-- Predefined reasoning vs agentic reasoning: a taxonomy
-- Test-time scaling and what it means for retrieval budgets
+- **26.1** Interleaving thinking and searching: iterative and multi-hop retrieval
+- **26.2** Prompt-based approaches (ReAct, Self-Ask) and function-calling approaches
+- **26.3** Retrieval inside the reasoning trace (Search-o1 style)
+- **26.4** Reinforcement-learning-trained search behaviour (Search-R1, R1-Searcher, ReSearch, DeepResearcher)
+- **26.5** Self-evaluation steps that judge whether evidence is sufficient
+- **26.6** Tree-search approaches (MCTS-RAG)
+- **26.7** Predefined reasoning vs agentic reasoning: a taxonomy
+- **26.8** Test-time scaling and what it means for retrieval budgets
 
 ### Chapter 27: Training and Adapting Models for RAG
 
-- Retrieval-augmented language models: joint training of retriever and generator
-- Fine-tuning the generator to use context faithfully and ignore distractors
-- Fine-tuning retrievers and embedders: hard-negative mining, synthetic training pairs
-- Fine-tuning vs RAG for adding knowledge: risks when new knowledge conflicts with existing knowledge
-- Preference tuning for citation behaviour and abstention
-- Data-centric view of agentic RAG: collecting trajectories, task formulation, evaluation data, training-data enhancement
+- **27.1** Retrieval-augmented language models: joint training of retriever and generator
+- **27.2** Fine-tuning the generator to use context faithfully and ignore distractors
+- **27.3** Fine-tuning retrievers and embedders: hard-negative mining, synthetic training pairs
+- **27.4** Fine-tuning vs RAG for adding knowledge: risks when new knowledge conflicts with existing knowledge
+- **27.5** Preference tuning for citation behaviour and abstention
+- **27.6** Data-centric view of agentic RAG: collecting trajectories, task formulation, evaluation data, training-data enhancement
 
 ### Chapter 28: Handling Noisy, Conflicting, and Missing Evidence
 
-- Imperfect retrieval and knowledge conflicts between context and model memory (Astute RAG-style ideas)
-- Contradictory sources and temporal conflicts (old vs new documents)
-- Irrelevant context that degrades answers
-- Prompt strategies for conflict reporting rather than silent choice
-- Robustness testing: inject distractors, remove the gold passage, measure behaviour
-- Fallback behaviour when retrieval returns nothing
+- **28.1** Imperfect retrieval and knowledge conflicts between context and model memory (Astute RAG-style ideas)
+- **28.2** Contradictory sources and temporal conflicts (old vs new documents)
+- **28.3** Irrelevant context that degrades answers
+- **28.4** Prompt strategies for conflict reporting rather than silent choice
+- **28.5** Robustness testing: inject distractors, remove the gold passage, measure behaviour
+- **28.6** Fallback behaviour when retrieval returns nothing
 
 ---
 
@@ -344,47 +344,47 @@
 
 ### Chapter 29: Agent Fundamentals for RAG
 
-- What makes a system "agentic": autonomy, tool use, iteration
-- The four design patterns: reflection, planning, tool use, multi-agent collaboration
-- Function calling: how a model chooses to call a retrieval tool
-- The agent loop: plan → act → observe → decide
-- State, scratchpads, and termination conditions
-- Failure modes: infinite loops, tool misuse, runaway cost
+- **29.1** What makes a system "agentic": autonomy, tool use, iteration
+- **29.2** The four design patterns: reflection, planning, tool use, multi-agent collaboration
+- **29.3** Function calling: how a model chooses to call a retrieval tool
+- **29.4** The agent loop: plan → act → observe → decide
+- **29.5** State, scratchpads, and termination conditions
+- **29.6** Failure modes: infinite loops, tool misuse, runaway cost
 
 ### Chapter 30: Agentic RAG Architectures
 
-- Single-agent router architecture
-- Multi-agent systems: retrieval agent, analysis agent, synthesis agent
-- Hierarchical agents and supervisors
-- Corrective, adaptive, and graph-based agentic workflows
-- Workflow graphs and orchestration frameworks (LangGraph and similar; check current state when writing)
-- Comparing agentic frameworks on controllability, observability, cost
-- When a fixed pipeline beats an agent
+- **30.1** Single-agent router architecture
+- **30.2** Multi-agent systems: retrieval agent, analysis agent, synthesis agent
+- **30.3** Hierarchical agents and supervisors
+- **30.4** Corrective, adaptive, and graph-based agentic workflows
+- **30.5** Workflow graphs and orchestration frameworks (LangGraph and similar; check current state when writing)
+- **30.6** Comparing agentic frameworks on controllability, observability, cost
+- **30.7** When a fixed pipeline beats an agent
 
 ### Chapter 31: Search as a Tool and Deep-Research Systems
 
-- Web search engines and APIs as retrievers
-- Iterative browsing, reading, note-taking, and citation collection
-- Query planning across many sub-questions
-- Evaluating sources, de-duplicating, and handling paywalls and unreliable pages
-- Long-running research tasks: budgets, checkpoints, resumability
-- Reporting with citations
+- **31.1** Web search engines and APIs as retrievers
+- **31.2** Iterative browsing, reading, note-taking, and citation collection
+- **31.3** Query planning across many sub-questions
+- **31.4** Evaluating sources, de-duplicating, and handling paywalls and unreliable pages
+- **31.5** Long-running research tasks: budgets, checkpoints, resumability
+- **31.6** Reporting with citations
 
 ### Chapter 32: Retrieval Exposed as Tools and Protocols
 
-- Designing a retrieval tool interface: inputs, outputs, errors, pagination
-- Tool descriptions that help models choose correctly
-- Tool-protocol standards such as the Model Context Protocol (MCP) and what they standardize
-- Permissions and identity when an agent calls retrieval on a user's behalf
-- Auditing tool calls
+- **32.1** Designing a retrieval tool interface: inputs, outputs, errors, pagination
+- **32.2** Tool descriptions that help models choose correctly
+- **32.3** Tool-protocol standards such as the Model Context Protocol (MCP) and what they standardize
+- **32.4** Permissions and identity when an agent calls retrieval on a user's behalf
+- **32.5** Auditing tool calls
 
 ### Chapter 33: Memory for Agents
 
-- Short-term vs long-term memory; episodic vs semantic memory
-- Memory as retrieval: writing, indexing, recalling
-- Memory vs document RAG: where the boundary is
-- Memory poisoning and context poisoning risks
-- Forgetting, summarization, and memory hygiene
+- **33.1** Short-term vs long-term memory; episodic vs semantic memory
+- **33.2** Memory as retrieval: writing, indexing, recalling
+- **33.3** Memory vs document RAG: where the boundary is
+- **33.4** Memory poisoning and context poisoning risks
+- **33.5** Forgetting, summarization, and memory hygiene
 
 ---
 
@@ -392,68 +392,68 @@
 
 ### Chapter 34: Evaluation Fundamentals
 
-- Why RAG evaluation is harder than evaluating a retriever or an LLM alone
-- Three levels: retrieval component, generation component, whole system
-- The pipeline phases (indexing, search, prompting, inference) and where each can fail
-- Offline vs online evaluation; reference-based vs reference-free
-- Retrieval metrics alone can mislead: relevance to the query is not the same as usefulness to the generator
-- Setting quality goals before building
+- **34.1** Why RAG evaluation is harder than evaluating a retriever or an LLM alone
+- **34.2** Three levels: retrieval component, generation component, whole system
+- **34.3** The pipeline phases (indexing, search, prompting, inference) and where each can fail
+- **34.4** Offline vs online evaluation; reference-based vs reference-free
+- **34.5** Retrieval metrics alone can mislead: relevance to the query is not the same as usefulness to the generator
+- **34.6** Setting quality goals before building
 
 ### Chapter 35: Retrieval Metrics
 
-- Precision@k, Recall@k, hit rate
-- Mean reciprocal rank (MRR), mean average precision
-- NDCG and graded relevance
-- Failure rate of top-k retrieval (as reported in contextual-retrieval experiments)
-- Classic benchmark families: TREC, MS MARCO, BEIR
-- Utility-based retrieval evaluation (does the retrieved document help the generator?)
+- **35.1** Precision@k, Recall@k, hit rate
+- **35.2** Mean reciprocal rank (MRR), mean average precision
+- **35.3** NDCG and graded relevance
+- **35.4** Failure rate of top-k retrieval (as reported in contextual-retrieval experiments)
+- **35.5** Classic benchmark families: TREC, MS MARCO, BEIR
+- **35.6** Utility-based retrieval evaluation (does the retrieved document help the generator?)
 
 ### Chapter 36: Generation Metrics
 
-- Faithfulness / groundedness
-- Answer relevance
-- Answer correctness vs faithfulness (an answer can be faithful to wrong context)
-- Citation precision and recall
-- Completeness, conciseness, tone, safety
-- Exact match and F1 for short-answer tasks; limits of n-gram overlap metrics for long answers
+- **36.1** Faithfulness / groundedness
+- **36.2** Answer relevance
+- **36.3** Answer correctness vs faithfulness (an answer can be faithful to wrong context)
+- **36.4** Citation precision and recall
+- **36.5** Completeness, conciseness, tone, safety
+- **36.6** Exact match and F1 for short-answer tasks; limits of n-gram overlap metrics for long answers
 
 ### Chapter 37: RAGAS, ARES, and LLM-as-Judge
 
-- The RAG triad: faithfulness, answer relevance, context relevance
-- RAGAS metrics: faithfulness, answer relevancy, context precision, context recall, answer correctness; reference-free vs reference-needed
-- Claim-extraction method for faithfulness
-- ARES and its multi-stage pipeline
-- Building and calibrating LLM judges: rubrics, position bias, verbosity bias, self-preference, agreement with human labels
-- API changes across versions of evaluation libraries: pin versions
-- Interpreting numbers: what a 0.8 does and does not tell you
+- **37.1** The RAG triad: faithfulness, answer relevance, context relevance
+- **37.2** RAGAS metrics: faithfulness, answer relevancy, context precision, context recall, answer correctness; reference-free vs reference-needed
+- **37.3** Claim-extraction method for faithfulness
+- **37.4** ARES and its multi-stage pipeline
+- **37.5** Building and calibrating LLM judges: rubrics, position bias, verbosity bias, self-preference, agreement with human labels
+- **37.6** API changes across versions of evaluation libraries: pin versions
+- **37.7** Interpreting numbers: what a 0.8 does and does not tell you
 
 ### Chapter 38: Building Evaluation Datasets
 
-- Golden question sets: sourcing from real users, SMEs, support logs
-- Synthetic question generation and its biases
-- Annotating relevant passages and reference answers
-- Coverage: question types (lookup, multi-hop, comparative, numeric, unanswerable)
-- Public benchmarks: BEIR, ViDoRe, UltraDomain, CRUD, RAG routing benchmarks, long-memory benchmarks
-- Data leakage and contamination
-- Keeping datasets fresh
+- **38.1** Golden question sets: sourcing from real users, SMEs, support logs
+- **38.2** Synthetic question generation and its biases
+- **38.3** Annotating relevant passages and reference answers
+- **38.4** Coverage: question types (lookup, multi-hop, comparative, numeric, unanswerable)
+- **38.5** Public benchmarks: BEIR, ViDoRe, UltraDomain, CRUD, RAG routing benchmarks, long-memory benchmarks
+- **38.6** Data leakage and contamination
+- **38.7** Keeping datasets fresh
 
 ### Chapter 39: Debugging RAG Failures
 
-- Failure-point taxonomy: missing content, missed top-ranked documents, not in context, not extracted, wrong format, incorrect specificity, incomplete answers `[Unverified]` (confirm the exact seven failure points from the source paper before finalizing)
-- Reading traces: query → retrieved chunks → prompt → answer
-- Separating retrieval failures from generation failures
-- Systematic ablation: add contextual embeddings, then BM25, then reranking, and measure each step
-- Error analysis workflow and failure tagging
-- Common root causes: parsing errors, bad chunks, wrong filters, stale index, prompt truncation
+- **39.1** Failure-point taxonomy: missing content, missed top-ranked documents, not in context, not extracted, wrong format, incorrect specificity, incomplete answers `[Unverified]` (confirm the exact seven failure points from the source paper before finalizing)
+- **39.2** Reading traces: query → retrieved chunks → prompt → answer
+- **39.3** Separating retrieval failures from generation failures
+- **39.4** Systematic ablation: add contextual embeddings, then BM25, then reranking, and measure each step
+- **39.5** Error analysis workflow and failure tagging
+- **39.6** Common root causes: parsing errors, bad chunks, wrong filters, stale index, prompt truncation
 
 ### Chapter 40: Continuous Evaluation and Online Experiments
 
-- Regression suites and CI gates for prompts, models, and indexes
-- Shadow traffic and A/B tests
-- User feedback signals: thumbs, edits, follow-up questions, abandonment
-- Drift monitoring: data drift, query drift, model drift
-- Evaluation cost control
-- Human review loops
+- **40.1** Regression suites and CI gates for prompts, models, and indexes
+- **40.2** Shadow traffic and A/B tests
+- **40.3** User feedback signals: thumbs, edits, follow-up questions, abandonment
+- **40.4** Drift monitoring: data drift, query drift, model drift
+- **40.5** Evaluation cost control
+- **40.6** Human review loops
 
 ---
 
@@ -461,76 +461,76 @@
 
 ### Chapter 41: System Architecture and Latency
 
-- Two paths: offline ingestion pipeline and online query pipeline
-- Component diagram of a production RAG service
-- Latency budget by stage (query rewrite, retrieval, rerank, generation)
-- Parallelism, streaming, and early return
-- Caching layers: embedding cache, retrieval cache, semantic cache for LLM calls, prompt caching
-- Resilience: timeouts, retries with backoff, circuit breakers, fallbacks, graceful degradation when retrieval or the model is down
+- **41.1** Two paths: offline ingestion pipeline and online query pipeline
+- **41.2** Component diagram of a production RAG service
+- **41.3** Latency budget by stage (query rewrite, retrieval, rerank, generation)
+- **41.4** Parallelism, streaming, and early return
+- **41.5** Caching layers: embedding cache, retrieval cache, semantic cache for LLM calls, prompt caching
+- **41.6** Resilience: timeouts, retries with backoff, circuit breakers, fallbacks, graceful degradation when retrieval or the model is down
 
 ### Chapter 42: Scaling the Index and the Pipeline
 
-- Corpus growth: millions to billions of chunks
-- Sharding, replication, quantization, tiered storage
-- Batch embedding pipelines and backfills
-- Cost modelling: embedding, storage, query, generation
-- Re-indexing and zero-downtime index swaps
-- Capacity planning and load testing
+- **42.1** Corpus growth: millions to billions of chunks
+- **42.2** Sharding, replication, quantization, tiered storage
+- **42.3** Batch embedding pipelines and backfills
+- **42.4** Cost modelling: embedding, storage, query, generation
+- **42.5** Re-indexing and zero-downtime index swaps
+- **42.6** Capacity planning and load testing
 
 ### Chapter 43: Data Freshness and Lifecycle
 
-- Incremental updates and change data capture from source systems
-- Staleness detection and TTLs
-- Deletion: removing a document's chunks, embeddings, caches, and derived summaries
-- Versioned corpora and point-in-time answers
-- Handling duplicates and superseded documents
-- Data lineage and audit
+- **43.1** Incremental updates and change data capture from source systems
+- **43.2** Staleness detection and TTLs
+- **43.3** Deletion: removing a document's chunks, embeddings, caches, and derived summaries
+- **43.4** Versioned corpora and point-in-time answers
+- **43.5** Handling duplicates and superseded documents
+- **43.6** Data lineage and audit
 
 ### Chapter 44: Access Control and Multi-Tenancy
 
-- Permission-aware retrieval: filtering before the model ever sees text
-- Mapping source-system ACLs into index metadata; keeping them in sync
-- Tenant isolation models for vector data (shared index with filters, namespace per tenant, index per tenant)
-- Identity propagation: the user's entitlements vs the agent's technical access
-- Noisy-neighbour effects on shared indexes
-- Testing for leakage across tenants
+- **44.1** Permission-aware retrieval: filtering before the model ever sees text
+- **44.2** Mapping source-system ACLs into index metadata; keeping them in sync
+- **44.3** Tenant isolation models for vector data (shared index with filters, namespace per tenant, index per tenant)
+- **44.4** Identity propagation: the user's entitlements vs the agent's technical access
+- **44.5** Noisy-neighbour effects on shared indexes
+- **44.6** Testing for leakage across tenants
 
 ### Chapter 45: Observability
 
-- Traces across retrieval and generation steps; spans for each tool call
-- Metrics: latency percentiles, token usage, cost per query, retrieval hit rates, empty-result rate
-- Logging inputs and outputs safely (PII-aware)
-- Quality dashboards fed by online evaluators
-- Alerting on symptoms vs causes
-- Replaying production queries against new versions
+- **45.1** Traces across retrieval and generation steps; spans for each tool call
+- **45.2** Metrics: latency percentiles, token usage, cost per query, retrieval hit rates, empty-result rate
+- **45.3** Logging inputs and outputs safely (PII-aware)
+- **45.4** Quality dashboards fed by online evaluators
+- **45.5** Alerting on symptoms vs causes
+- **45.6** Replaying production queries against new versions
 
 ### Chapter 46: Cost and Model Selection
 
-- Token economics: where the money goes in a RAG request
-- Small vs large models per stage (rewrite, rerank, generate)
-- Model routing by query difficulty
-- Context-size discipline: sending fewer, better chunks
-- Prompt caching and batch APIs
-- Self-hosting vs hosted APIs
-- Comparing long-context and RAG costs for your workload
+- **46.1** Token economics: where the money goes in a RAG request
+- **46.2** Small vs large models per stage (rewrite, rerank, generate)
+- **46.3** Model routing by query difficulty
+- **46.4** Context-size discipline: sending fewer, better chunks
+- **46.5** Prompt caching and batch APIs
+- **46.6** Self-hosting vs hosted APIs
+- **46.7** Comparing long-context and RAG costs for your workload
 
 ### Chapter 47: Deployment and Operations
 
-- Versioning everything: prompts, chunking configs, embedding models, indexes, evaluators
-- CI/CD for RAG: evaluation as a release gate
-- Rollout strategies: canary, blue-green, shadow
-- Feature flags for retrieval strategies
-- Incident response for quality incidents (wrong answers at scale)
-- Runbooks and on-call for AI services
+- **47.1** Versioning everything: prompts, chunking configs, embedding models, indexes, evaluators
+- **47.2** CI/CD for RAG: evaluation as a release gate
+- **47.3** Rollout strategies: canary, blue-green, shadow
+- **47.4** Feature flags for retrieval strategies
+- **47.5** Incident response for quality incidents (wrong answers at scale)
+- **47.6** Runbooks and on-call for AI services
 
 ### Chapter 48: User Experience and Product Integration
 
-- Chat, search, and hybrid interfaces
-- Showing sources, snippets, and confidence
-- Feedback capture and correction flows
-- Handling follow-ups, clarifying questions, and ambiguous queries
-- Enterprise integration with document stores, messaging tools, and ticketing systems
-- Setting expectations: what the assistant can and cannot see
+- **48.1** Chat, search, and hybrid interfaces
+- **48.2** Showing sources, snippets, and confidence
+- **48.3** Feedback capture and correction flows
+- **48.4** Handling follow-ups, clarifying questions, and ambiguous queries
+- **48.5** Enterprise integration with document stores, messaging tools, and ticketing systems
+- **48.6** Setting expectations: what the assistant can and cannot see
 
 ---
 
@@ -538,49 +538,49 @@
 
 ### Chapter 49: The RAG Threat Model
 
-- Three layers of risk: data layer, model layer, identity layer
-- Retrieval as an authorized path for untrusted content to reach the model
-- The embedding layer as part of the trust boundary
-- Mapping RAG risks to the OWASP Top 10 for LLM Applications (note: Vector and Embedding Weaknesses is LLM08 in the 2025 list and LLM09 in the 2026 list; verify the current numbering when citing)
-- MITRE ATLAS technique for RAG poisoning
-- Threat-modelling worksheet for a RAG system
+- **49.1** Three layers of risk: data layer, model layer, identity layer
+- **49.2** Retrieval as an authorized path for untrusted content to reach the model
+- **49.3** The embedding layer as part of the trust boundary
+- **49.4** Mapping RAG risks to the OWASP Top 10 for LLM Applications (note: Vector and Embedding Weaknesses is LLM08 in the 2025 list and LLM09 in the 2026 list; verify the current numbering when citing)
+- **49.5** MITRE ATLAS technique for RAG poisoning
+- **49.6** Threat-modelling worksheet for a RAG system
 
 ### Chapter 50: Indirect Prompt Injection and Output Handling
 
-- Direct vs indirect prompt injection; payloads hidden in retrieved documents
-- How one poisoned document can affect every user whose query retrieves it
-- Layered defenses: ingestion screening, instruction/data separation, output validation, least-privilege tools
-- Improper output handling downstream (rendering, code execution, tool arguments)
-- Excessive agency in agentic RAG
-- Testing with red-team documents
+- **50.1** Direct vs indirect prompt injection; payloads hidden in retrieved documents
+- **50.2** How one poisoned document can affect every user whose query retrieves it
+- **50.3** Layered defenses: ingestion screening, instruction/data separation, output validation, least-privilege tools
+- **50.4** Improper output handling downstream (rendering, code execution, tool arguments)
+- **50.5** Excessive agency in agentic RAG
+- **50.6** Testing with red-team documents
 
 ### Chapter 51: Poisoning, Leakage, and Embedding-Space Attacks
 
-- Knowledge-base poisoning and sentinel-style detection testing
-- Retrieval jamming and other attacks that exploit embedding geometry
-- Embedding inversion: recovering text from vectors
-- Cross-user and cross-tenant leakage in shared vector stores
-- Multimodal embedding poisoning
-- Memory and context poisoning in agent memory
-- Source validation, integrity audits, and trusted-source allow-lists
+- **51.1** Knowledge-base poisoning and sentinel-style detection testing
+- **51.2** Retrieval jamming and other attacks that exploit embedding geometry
+- **51.3** Embedding inversion: recovering text from vectors
+- **51.4** Cross-user and cross-tenant leakage in shared vector stores
+- **51.5** Multimodal embedding poisoning
+- **51.6** Memory and context poisoning in agent memory
+- **51.7** Source validation, integrity audits, and trusted-source allow-lists
 
 ### Chapter 52: Privacy, Compliance, and Data Governance
 
-- PII detection and redaction at ingestion and at output
-- Data residency and cross-border processing
-- Retention, deletion requests, and the "right to be forgotten" across vectors, caches, logs, and backups
-- Privacy-preserving retrieval mechanisms
-- Audit trails and provenance
-- Regulatory considerations by sector `[Unverified]` (confirm specific regulations per jurisdiction when writing)
+- **52.1** PII detection and redaction at ingestion and at output
+- **52.2** Data residency and cross-border processing
+- **52.3** Retention, deletion requests, and the "right to be forgotten" across vectors, caches, logs, and backups
+- **52.4** Privacy-preserving retrieval mechanisms
+- **52.5** Audit trails and provenance
+- **52.6** Regulatory considerations by sector `[Unverified]` (confirm specific regulations per jurisdiction when writing)
 
 ### Chapter 53: Guardrails and Responsible RAG
 
-- Hallucination mitigation as a system property
-- Content safety filters on inputs, retrieved text, and outputs
-- Refusal and escalation policies
-- Human-in-the-loop for high-stakes domains
-- Red teaming and adversarial evaluation
-- Documenting limits and known failure modes
+- **53.1** Hallucination mitigation as a system property
+- **53.2** Content safety filters on inputs, retrieved text, and outputs
+- **53.3** Refusal and escalation policies
+- **53.4** Human-in-the-loop for high-stakes domains
+- **53.5** Red teaming and adversarial evaluation
+- **53.6** Documenting limits and known failure modes
 
 ---
 
@@ -588,25 +588,25 @@
 
 ### Chapter 54: Application Domains
 
-- Enterprise knowledge assistants and document processing
-- Customer support and help-desk automation
-- Code search and codebase question answering
-- Legal and compliance research
-- Healthcare and life-science literature
-- Finance and market research
-- Education and tutoring
-- Scientific question answering
-- E-commerce and product search
-- Time-series and analytics assistants
-- For each: typical data, typical failure modes, typical evaluation approach
+- **54.1** Enterprise knowledge assistants and document processing
+- **54.2** Customer support and help-desk automation
+- **54.3** Code search and codebase question answering
+- **54.4** Legal and compliance research
+- **54.5** Healthcare and life-science literature
+- **54.6** Finance and market research
+- **54.7** Education and tutoring
+- **54.8** Scientific question answering
+- **54.9** E-commerce and product search
+- **54.10** Time-series and analytics assistants
+- **54.11** For each: typical data, typical failure modes, typical evaluation approach
 
 ### Chapter 55: Tooling Landscape and Build vs Buy
 
-- Orchestration frameworks, vector stores, rerankers, embedding providers, parsers, evaluation libraries, observability tools
-- Managed RAG services vs assembling components
-- Lock-in, portability, and exit costs
-- How to evaluate a tool: quick bake-off protocol on your own data
-- Keeping a tool inventory current (this landscape changes quickly; verify at reading time)
+- **55.1** Orchestration frameworks, vector stores, rerankers, embedding providers, parsers, evaluation libraries, observability tools
+- **55.2** Managed RAG services vs assembling components
+- **55.3** Lock-in, portability, and exit costs
+- **55.4** How to evaluate a tool: quick bake-off protocol on your own data
+- **55.5** Keeping a tool inventory current (this landscape changes quickly; verify at reading time)
 
 ---
 
@@ -614,30 +614,30 @@
 
 ### Chapter 56: Taxonomies and Surveys
 
-- Naive / Advanced / Modular RAG progression
-- Pipeline-stage taxonomy: pre-retrieval, retrieval, post-retrieval, generation
-- Four-axis taxonomy: efficiency, robustness and security, interactivity, reasoning
-- Five retrieval paradigms: sparse lexical, structured data, dense semantic, graph-enhanced, agentic
-- Agentic RAG taxonomies and data lifecycle view
-- Using surveys to find gaps and avoid reinventing work
+- **56.1** Naive / Advanced / Modular RAG progression
+- **56.2** Pipeline-stage taxonomy: pre-retrieval, retrieval, post-retrieval, generation
+- **56.3** Four-axis taxonomy: efficiency, robustness and security, interactivity, reasoning
+- **56.4** Five retrieval paradigms: sparse lexical, structured data, dense semantic, graph-enhanced, agentic
+- **56.5** Agentic RAG taxonomies and data lifecycle view
+- **56.6** Using surveys to find gaps and avoid reinventing work
 
 ### Chapter 57: Emerging Directions
 
-- Reasoning-agentic RAG and reinforcement-learned search
-- Multimodal and agentic RAG combined
-- Efficiency: cheaper indexing, smaller retrievers, compressed vectors
-- Robustness and defense
-- Personalization and user-driven retrieval
-- Privacy-preserving and on-device RAG `[Unverified]` (confirm current state when writing)
-- Better benchmarks and evaluation standards
-- Open problems listed in recent surveys
+- **57.1** Reasoning-agentic RAG and reinforcement-learned search
+- **57.2** Multimodal and agentic RAG combined
+- **57.3** Efficiency: cheaper indexing, smaller retrievers, compressed vectors
+- **57.4** Robustness and defense
+- **57.5** Personalization and user-driven retrieval
+- **57.6** Privacy-preserving and on-device RAG `[Unverified]` (confirm current state when writing)
+- **57.7** Better benchmarks and evaluation standards
+- **57.8** Open problems listed in recent surveys
 
 ### Chapter 58: Staying Current
 
-- Reading a RAG paper: claims, datasets, baselines, ablations, costs
-- Where new work appears (preprint servers, NLP and IR conferences, engineering blogs)
-- Reproducing a result on a small scale
-- Building a personal evaluation harness that lets you test new ideas in an afternoon
+- **58.1** Reading a RAG paper: claims, datasets, baselines, ablations, costs
+- **58.2** Where new work appears (preprint servers, NLP and IR conferences, engineering blogs)
+- **58.3** Reproducing a result on a small scale
+- **58.4** Building a personal evaluation harness that lets you test new ideas in an afternoon
 
 ---
 
@@ -645,14 +645,14 @@
 
 ### Chapter 59: Putting It All Together
 
-- Requirements and success metrics for a real corpus
-- Ingestion, chunking, enrichment, and indexing decisions with written trade-offs
-- Hybrid retrieval, reranking, and optional graph or multimodal extensions
-- Generation with citations and abstention
-- Evaluation set, metrics, ablation report
-- Security review: access control, injection, poisoning, privacy
-- Deployment, observability, cost report, and operations plan
-- Final review against decisions made in earlier chapters
+- **59.1** Requirements and success metrics for a real corpus
+- **59.2** Ingestion, chunking, enrichment, and indexing decisions with written trade-offs
+- **59.3** Hybrid retrieval, reranking, and optional graph or multimodal extensions
+- **59.4** Generation with citations and abstention
+- **59.5** Evaluation set, metrics, ablation report
+- **59.6** Security review: access control, injection, poisoning, privacy
+- **59.7** Deployment, observability, cost report, and operations plan
+- **59.8** Final review against decisions made in earlier chapters
 
 ---
 
