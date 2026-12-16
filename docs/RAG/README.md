@@ -29,28 +29,32 @@
 
 ### Chapter 1: Large Language Models, Seen from a RAG Builder's Chair
 
-- **1.1** What an LLM actually does: next-token prediction, tokens vs words, tokenizers
-- **1.2** Parametric knowledge (what is baked into weights) vs non-parametric knowledge (what is fetched at query time)
-- **1.3** Why models hallucinate, why knowledge goes stale (training cutoff), why private data is invisible to a base model
-- **1.4** Context window: what it is, what fills it (system prompt, history, retrieved text, output), and why "effective" context can be shorter than the advertised one
-- **1.5** Prompts: system vs user vs assistant roles, few-shot examples, instructions that constrain answers to supplied text
-- **1.6** Sampling controls: temperature, top-p, max output tokens, stop sequences
-- **1.7** Structured outputs (JSON mode, schema-constrained decoding) and why RAG pipelines depend on them
-- **1.8** Tool / function calling as the bridge between a model and a retriever
-- **1.9** Streaming, latency components (time to first token vs total), token-based pricing
-- **1.10** Prompt caching: what it is and why it matters for RAG cost
-- **1.11** Model families and sizes: large vs small models, open-weight vs hosted APIs, reasoning models
+[Chapter 1 guide](QA-1-large-language-models.md)
+
+- **1.1** [What an LLM actually does: next-token prediction, tokens vs words, tokenizers](QA-1.1-next-token-prediction.md)
+- **1.2** [Parametric knowledge (what is baked into weights) vs non-parametric knowledge (what is fetched at query time)](QA-1.2-parametric-and-retrieved-knowledge.md)
+- **1.3** [Why models hallucinate, why knowledge goes stale (training cutoff), why private data is invisible to a base model](QA-1.3-hallucinations-and-stale-knowledge.md)
+- **1.4** [Context window: what it is, what fills it (system prompt, history, retrieved text, output), and why "effective" context can be shorter than the advertised one](QA-1.4-context-window.md)
+- **1.5** [Prompts: system vs user vs assistant roles, few-shot examples, instructions that constrain answers to supplied text](QA-1.5-prompts-and-roles.md)
+- **1.6** [Sampling controls: temperature, top-p, max output tokens, stop sequences](QA-1.6-sampling-controls.md)
+- **1.7** [Structured outputs (JSON mode, schema-constrained decoding) and why RAG pipelines depend on them](QA-1.7-structured-outputs.md)
+- **1.8** [Tool / function calling as the bridge between a model and a retriever](QA-1.8-tool-calling.md)
+- **1.9** [Streaming, latency components (time to first token vs total), token-based pricing](QA-1.9-streaming-latency-and-cost.md)
+- **1.10** [Prompt caching: what it is and why it matters for RAG cost](QA-1.10-prompt-caching.md)
+- **1.11** [Model families and sizes: large vs small models, open-weight vs hosted APIs, reasoning models](QA-1.11-model-selection.md)
 
 ### Chapter 2: Working with LLM and Data APIs (Language-Agnostic Engineering Basics)
 
-- **2.1** HTTP APIs, JSON, authentication keys, environment variables and secret handling
-- **2.2** Request lifecycle for a chat/completions call; streaming responses
-- **2.3** Rate limits, retries with exponential backoff and jitter, timeouts, idempotency
-- **2.4** Token counting and budgeting in code
-- **2.5** Schema validation of model outputs (typed models, validation libraries)
-- **2.6** Async and batch calls; concurrency limits
-- **2.7** Notebooks vs scripts vs services; project layout, dependency management, version control for prompts and configs
-- **2.8** Reproducibility: pinning model versions, seeds, logging inputs and outputs
+[Chapter 2 guide](QA-2-working-with-llm-and-data-apis.md)
+
+- **2.1** [HTTP APIs, JSON, authentication keys, environment variables and secret handling](QA-2.1-http-json-and-api-keys.md)
+- **2.2** [Request lifecycle for a chat/completions call; streaming responses](QA-2.2-request-lifecycle-and-streaming.md)
+- **2.3** [Rate limits, retries with exponential backoff and jitter, timeouts, idempotency](QA-2.3-retries-timeouts-and-idempotency.md)
+- **2.4** [Token counting and budgeting in code](QA-2.4-token-counting-and-budgeting.md)
+- **2.5** [Schema validation of model outputs (typed models, validation libraries)](QA-2.5-validating-model-outputs.md)
+- **2.6** [Async and batch calls; concurrency limits](QA-2.6-async-batch-and-concurrency.md)
+- **2.7** [Notebooks vs scripts vs services; project layout, dependency management, version control for prompts and configs](QA-2.7-project-layout-and-versioning.md)
+- **2.8** [Reproducibility: pinning model versions, seeds, logging inputs and outputs](QA-2.8-reproducibility-and-replay.md)
 
 ### Chapter 3: Information Retrieval Basics (Search Before Vectors)
 

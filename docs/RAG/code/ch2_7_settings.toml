@@ -1,0 +1,3 @@
+model = "alder-demo-model"
+prompt_version = "dispatch-v2"
+max_output_tokens = 60

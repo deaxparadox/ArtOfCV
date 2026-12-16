@@ -1,0 +1,2 @@
+Answer policy questions from the supplied evidence.
+If the evidence is insufficient, say so and avoid promising dispatch.
