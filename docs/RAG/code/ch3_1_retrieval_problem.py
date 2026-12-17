@@ -20,7 +20,7 @@ def literal_hits(query: str, corpus: dict[str, str]) -> list[str]:
 def main() -> None:
     current_weekday_relevant = {"A-2026"}
     short = literal_hits("Depot A weekday dispatch cutoff", CORPUS)
-    paraphrase = literal_hits("When is the last pickup at Depot A?", CORPUS)
+    paraphrase = literal_hits("When is the last pickup at Depot A on a weekday?", CORPUS)
     supported = [doc_id for doc_id in short if doc_id in current_weekday_relevant]
 
     assert short == ["A-2025", "A-2026"]

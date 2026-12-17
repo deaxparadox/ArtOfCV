@@ -27,7 +27,7 @@ Here `ln` is the natural logarithm. For eight documents, “printer” gets `ln(
 
 Run this with Python 3.13 and the runnable modules from [Sections 3.1](QA-3.1-retrieval-problem.md), [3.2](QA-3.2-tokenization-and-normalization.md), and [3.3](QA-3.3-inverted-index.md). `dict.fromkeys(analyze(query))` uses the analyzed terms as keys, so it visits each distinct query term once while preserving its first position. The accumulator `scores` starts empty. A matching document gets the current term's weight plus any weights it already received. If we overwrite `scores[doc_id]` instead of adding, the second match for `e-4021` would replace the earlier contribution from “printer.” Finally `sorted` puts higher scores first and uses the ID to resolve exact ties reproducibly. The ID tie-break has no relevance meaning.
 
-Run [`ch3_4_boolean_and_tf_idf.py`](code/ch3_4_boolean_and_tf_idf.py) from `docs/RAG/code` with `.venv/bin/python ch3_4_boolean_and_tf_idf.py`.
+Run [`ch3_4_boolean_and_tf_idf.py`](code/ch3_4_boolean_and_tf_idf.py) from `docs/RAG/code` with `.venv/bin/python -B ch3_4_boolean_and_tf_idf.py`.
 
 ```python
 from math import log

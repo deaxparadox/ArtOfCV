@@ -20,7 +20,7 @@ Splitting on spaces alone turns “E-4021: label printer offline.” into pieces
 
 Python 3.13's `re.compile` builds a reusable regular expression, a pattern for recognizing strings. The first alternative uses word boundaries `\b` around the code shape `[a-z]+-[0-9]+`. The second uses `[^\W_]+`: exclude non-word characters and underscores, which leaves runs of Unicode alphanumeric characters for this pattern. `findall` returns the recognized pieces in order. When stop-word removal is enabled, the list comprehension retains only terms absent from the configured set. Run the same analysis on document text and query text.
 
-Run [`ch3_2_tokenization_and_normalization.py`](code/ch3_2_tokenization_and_normalization.py) from `docs/RAG/code` with `.venv/bin/python ch3_2_tokenization_and_normalization.py`.
+Run [`ch3_2_tokenization_and_normalization.py`](code/ch3_2_tokenization_and_normalization.py) from `docs/RAG/code` with `.venv/bin/python -B ch3_2_tokenization_and_normalization.py`.
 
 ```python
 import re

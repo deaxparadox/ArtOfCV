@@ -82,7 +82,7 @@ The saved request uses the same prompt and model as a live rerun. The model now 
 
 **Solution.** Compare the ordered excerpts and their versions, the query date and timezone, all generation settings, and any tool results. If those agree, use the saved response to verify how your validator and UI handled the original result, then run the model several times from the reconstructed input and score the date rule. Separate the measured variation from any difference caused by changed evidence or model configuration.
 
-Alder can now say which policy the service supplied, which model saw it, and where the answer failed. The next question is how to find the applicable passage when the backend has thousands of pages instead of one data endpoint. [Chapter 3](README.md#chapter-3-information-retrieval-basics-search-before-vectors) starts with keyword search.
+Alder can now say which policy the service supplied, which model saw it, and where the answer failed. The next question is how to find the applicable passage when the backend has thousands of pages instead of one data endpoint. [Chapter 3](QA-3-information-retrieval-basics.md) starts with keyword search.
 
 ## Sources
 

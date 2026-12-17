@@ -23,9 +23,9 @@ Each iteration advances at least one position. For lists of lengths `m` and `n`,
 
 ## Build and query the index
 
-Use Python 3.13 with the corpus from [Section 3.1](QA-3.1-retrieval-problem.md) and the analyzer from [Section 3.2](QA-3.2-tokenization-and-normalization.md). The scripts stay together in `docs/RAG/code`. `Counter` counts equal terms in one analyzed document. The next loop appends `(doc_id, count)` once per distinct term. Visiting documents in sorted ID order also keeps each postings list sorted. The function stores document lengths for later scoring. `posting_ids` uses an empty tuple when a term is absent. That gives a missing term an empty result without a special case inside the merge. In `intersect`, the variables `i` and `j` track the two current positions.
+Use Python 3.13 with the corpus from [Section 3.1](QA-3.1-retrieval-problem.md) and the analyzer from [Section 3.2](QA-3.2-tokenization-and-normalization.md). The scripts stay together in `docs/RAG/code`. The `type Postings` declaration names the term-to-postings dictionary type so later functions can refer to it. `Counter` counts equal terms in one analyzed document. The next loop uses `setdefault` to get the list for a term, creating an empty one when needed. It appends `(doc_id, count)` once per distinct term. Visiting documents in sorted ID order also keeps each postings list sorted. The function stores document lengths for later scoring. `posting_ids` uses an empty tuple when a term is absent. That gives a missing term an empty result without a special case inside the merge. In `intersect`, the variables `i` and `j` track the two current positions.
 
-Run [`ch3_3_inverted_index.py`](code/ch3_3_inverted_index.py) from `docs/RAG/code` with `.venv/bin/python ch3_3_inverted_index.py`.
+Run [`ch3_3_inverted_index.py`](code/ch3_3_inverted_index.py) from `docs/RAG/code` with `.venv/bin/python -B ch3_3_inverted_index.py`.
 
 ```python
 from collections import Counter

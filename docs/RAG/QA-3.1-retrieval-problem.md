@@ -23,7 +23,7 @@ The first attempt lowercases the query and each excerpt with `casefold()`, Pytho
 
 Use Python 3.13 with no external packages. `CORPUS` contains eight short fictional documents and will be reused by later sections. The current weekday question has one judged relevant document for this fixture, `A-2026`. The code uses the short query and a natural paraphrase. It also tests what happens when all matching candidates are filtered through the known relevant set, a stand-in for comparing search output with human judgments. The retriever itself does not get to consult that set.
 
-Run [`ch3_1_retrieval_problem.py`](code/ch3_1_retrieval_problem.py) from `docs/RAG/code` with `.venv/bin/python ch3_1_retrieval_problem.py`.
+Run [`ch3_1_retrieval_problem.py`](code/ch3_1_retrieval_problem.py) from `docs/RAG/code` with `.venv/bin/python -B ch3_1_retrieval_problem.py`.
 
 ```python
 CORPUS = {
@@ -48,7 +48,7 @@ def literal_hits(query: str, corpus: dict[str, str]) -> list[str]:
 def main() -> None:
     current_weekday_relevant = {"A-2026"}
     short = literal_hits("Depot A weekday dispatch cutoff", CORPUS)
-    paraphrase = literal_hits("When is the last pickup at Depot A?", CORPUS)
+    paraphrase = literal_hits("When is the last pickup at Depot A on a weekday?", CORPUS)
     supported = [doc_id for doc_id in short if doc_id in current_weekday_relevant]
 
     assert short == ["A-2025", "A-2026"]

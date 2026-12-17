@@ -58,28 +58,32 @@
 
 ### Chapter 3: Information Retrieval Basics (Search Before Vectors)
 
-- **3.1** The retrieval problem: corpus, document, query, relevance, ranking
-- **3.2** Tokenization, normalization, stop words, stemming vs lemmatization
-- **3.3** The inverted index: postings lists, how keyword search is fast
-- **3.4** Boolean retrieval, term frequency, inverse document frequency (TF-IDF)
-- **3.5** BM25: why it improves on TF-IDF (term saturation, document length normalization)
-- **3.6** Precision, recall, and the precision-recall trade-off in plain language
-- **3.7** Ranked retrieval vs set retrieval; top-k
-- **3.8** Strengths and blind spots of lexical search (exact IDs and error codes vs synonyms and paraphrase)
-- **3.9** Classic search engines and their role as retrievers inside RAG
+[Chapter 3 guide](QA-3-information-retrieval-basics.md)
+
+- **3.1** [The retrieval problem: corpus, document, query, relevance, ranking](QA-3.1-retrieval-problem.md)
+- **3.2** [Tokenization, normalization, stop words, stemming vs lemmatization](QA-3.2-tokenization-and-normalization.md)
+- **3.3** [The inverted index: postings lists, how keyword search is fast](QA-3.3-inverted-index.md)
+- **3.4** [Boolean retrieval, term frequency, inverse document frequency (TF-IDF)](QA-3.4-boolean-and-tf-idf.md)
+- **3.5** [BM25: why it improves on TF-IDF (term saturation, document length normalization)](QA-3.5-bm25.md)
+- **3.6** [Precision, recall, and the precision-recall trade-off in plain language](QA-3.6-precision-and-recall.md)
+- **3.7** [Ranked retrieval vs set retrieval; top-k](QA-3.7-ranked-retrieval-and-top-k.md)
+- **3.8** [Strengths and blind spots of lexical search (exact IDs and error codes vs synonyms and paraphrase)](QA-3.8-lexical-strengths-and-blind-spots.md)
+- **3.9** [Classic search engines and their role as retrievers inside RAG](QA-3.9-search-engines-in-rag.md)
 
 ### Chapter 4: Embeddings and Vector Space
 
-- **4.1** From words to vectors: the idea of meaning as geometry
-- **4.2** Evolution: count vectors, word embeddings, sentence/passage embeddings from transformers
-- **4.3** Similarity measures: cosine similarity, dot product, Euclidean distance; normalization and when each is equivalent
-- **4.4** Bi-encoders vs cross-encoders (and why the first retrieves while the second reranks)
-- **4.5** How embedding models are trained: contrastive learning, positive and negative pairs, hard negatives
-- **4.6** Dense vs sparse vs multi-vector representations
-- **4.7** Embedding dimensionality, Matryoshka-style truncation, quantized embeddings
-- **4.8** Multilingual and multimodal embeddings (text, image, audio, code)
-- **4.9** Benchmarks for embedding quality (MTEB and its limits for retrieval-specific behaviour)
-- **4.10** Known limits: out-of-domain drift, negation, numbers, exact identifiers, embedding inversion
+[Chapter 4 guide](QA-4-embeddings-and-vector-space.md)
+
+- **4.1** [From words to vectors: the idea of meaning as geometry](QA-4.1-meaning-as-geometry.md)
+- **4.2** [Evolution: count vectors, word embeddings, sentence/passage embeddings from transformers](QA-4.2-from-counts-to-transformers.md)
+- **4.3** [Similarity measures: cosine similarity, dot product, Euclidean distance; normalization and when each is equivalent](QA-4.3-similarity-measures.md)
+- **4.4** [Bi-encoders vs cross-encoders (and why the first retrieves while the second reranks)](QA-4.4-bi-encoders-and-cross-encoders.md)
+- **4.5** [How embedding models are trained: contrastive learning, positive and negative pairs, hard negatives](QA-4.5-contrastive-learning.md)
+- **4.6** [Dense vs sparse vs multi-vector representations](QA-4.6-dense-sparse-and-multi-vector.md)
+- **4.7** [Embedding dimensionality, Matryoshka-style truncation, quantized embeddings](QA-4.7-dimensions-and-quantization.md)
+- **4.8** [Multilingual and multimodal embeddings (text, image, audio, code)](QA-4.8-multilingual-and-multimodal.md)
+- **4.9** [Benchmarks for embedding quality (MTEB and its limits for retrieval-specific behaviour)](QA-4.9-embedding-benchmarks.md)
+- **4.10** [Known limits: out-of-domain drift, negation, numbers, exact identifiers, embedding inversion](QA-4.10-embedding-limits-and-privacy.md)
 
 ### Chapter 5: What RAG Is, and What It Is Not
 
