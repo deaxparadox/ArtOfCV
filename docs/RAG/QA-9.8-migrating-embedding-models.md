@@ -83,7 +83,7 @@ Alder has finished re-embedding its snapshot. Ten minutes later it switches the 
 
 **Solution.** The snapshot contained the holiday passage and the new release was published without reflecting a later delete or enforcing it in the serving gate. Catch up from the captured high-water mark, verify freshness, and carry deletion state across all releases before opening the new path.
 
-An encoder and its indexed corpus form a pair. Preserving that pairing makes model upgrades observable, reversible, and explainable. [Chapter 10](README.md#chapter-10-vector-stores-and-approximate-nearest-neighbour-search) takes up how the index finds neighbours once it contains the right vectors.
+An encoder and its indexed corpus form a pair. Preserving that pairing makes model upgrades observable, reversible, and explainable. [Chapter 10](QA-10-vector-stores-and-approximate-nearest-neighbour-search.md) takes up how the index finds neighbours once it contains the right vectors.
 
 ## Sources
 

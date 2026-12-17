@@ -155,45 +155,53 @@
 
 ### Chapter 10: Vector Stores and Approximate Nearest-Neighbour Search
 
-- **10.1** Exact (brute-force) search and why it stops scaling
-- **10.2** ANN index families: graph-based (HNSW), inverted-file (IVF), product quantization, disk-based approaches
-- **10.3** The recall–latency–memory triangle and the tuning knobs that control it
-- **10.4** Quantization: scalar, product, binary; effect on accuracy and cost
-- **10.5** Filtered search: pre-filter vs post-filter vs integrated filtering, and why filters can hurt ANN recall
-- **10.6** Dedicated vector databases vs vector extensions in general-purpose databases vs search engines with vector support
-- **10.7** Support for hybrid search, multi-vector (late-interaction) data, and sparse vectors
-- **10.8** Operations: updates, deletes, replication, sharding, backups
-- **10.9** Selection checklist for a team starting out
+[Chapter 10 guide](QA-10-vector-stores-and-approximate-nearest-neighbour-search.md)
+
+- [**10.1** Exact (brute-force) search and why it stops scaling](QA-10.1-exact-vector-search.md)
+- [**10.2** ANN index families: graph-based (HNSW), inverted-file (IVF), product quantization, disk-based approaches](QA-10.2-ann-index-families.md)
+- [**10.3** The recall–latency–memory triangle and the tuning knobs that control it](QA-10.3-recall-latency-and-memory.md)
+- [**10.4** Quantization: scalar, product, binary; effect on accuracy and cost](QA-10.4-vector-quantization.md)
+- [**10.5** Filtered search: pre-filter vs post-filter vs integrated filtering, and why filters can hurt ANN recall](QA-10.5-filtered-vector-search.md)
+- [**10.6** Dedicated vector databases vs vector extensions in general-purpose databases vs search engines with vector support](QA-10.6-vector-store-architectures.md)
+- [**10.7** Support for hybrid search, multi-vector (late-interaction) data, and sparse vectors](QA-10.7-hybrid-sparse-and-multi-vector-search.md)
+- [**10.8** Operations: updates, deletes, replication, sharding, backups](QA-10.8-operating-vector-stores.md)
+- [**10.9** Selection checklist for a team starting out](QA-10.9-vector-store-selection-checklist.md)
 
 ### Chapter 11: Retrieval Fundamentals
 
-- **11.1** The query path: embed the query → search → return top-k with scores
-- **11.2** Choosing k; similarity thresholds; "no good match" detection
-- **11.3** Diversity: maximal marginal relevance (MMR) and de-duplication
-- **11.4** Metadata filters in the query path
-- **11.5** Returning chunks vs expanding to neighbours or parent sections
-- **11.6** Latency budget of the retrieval stage
+[Chapter 11 guide](QA-11-retrieval-fundamentals.md)
+
+- [**11.1** The query path: embed the query → search → return top-k with scores](QA-11.1-retrieval-query-path.md)
+- [**11.2** Choosing k; similarity thresholds; "no good match" detection](QA-11.2-top-k-and-no-good-match.md)
+- [**11.3** Diversity: maximal marginal relevance (MMR) and de-duplication](QA-11.3-diversity-and-deduplication.md)
+- [**11.4** Metadata filters in the query path](QA-11.4-metadata-filters-in-retrieval.md)
+- [**11.5** Returning chunks vs expanding to neighbours or parent sections](QA-11.5-expanding-retrieved-chunks.md)
+- [**11.6** Latency budget of the retrieval stage](QA-11.6-retrieval-latency-budget.md)
 
 ### Chapter 12: Prompt Construction and Generation
 
-- **12.1** Assembling context: ordering, separators, source labels, token budget
-- **12.2** Instructing the model to answer only from context, and to say when the context is insufficient
-- **12.3** Citations: numbering sources, quote-vs-paraphrase policies, linking back to documents
-- **12.4** Position effects in long contexts and why placement matters
-- **12.5** Multi-turn chat: carrying history without drowning the retrieved evidence
-- **12.6** Output formats: free text, structured JSON, answer + sources
-- **12.7** Handling conflicting or duplicated passages
-- **12.8** Streaming answers while retrieval is still finishing
-- **12.9** Using prompt caching to cut cost for stable prefixes
+[Chapter 12 guide](QA-12-prompt-construction-and-generation.md)
+
+- [**12.1** Assembling context: ordering, separators, source labels, token budget](QA-12.1-assembling-prompt-context.md)
+- [**12.2** Instructing the model to answer only from context, and to say when the context is insufficient](QA-12.2-grounding-and-insufficient-context.md)
+- [**12.3** Citations: numbering sources, quote-vs-paraphrase policies, linking back to documents](QA-12.3-citations-and-source-links.md)
+- [**12.4** Position effects in long contexts and why placement matters](QA-12.4-position-effects-in-long-contexts.md)
+- [**12.5** Multi-turn chat: carrying history without drowning the retrieved evidence](QA-12.5-multi-turn-context.md)
+- [**12.6** Output formats: free text, structured JSON, answer + sources](QA-12.6-structured-answer-formats.md)
+- [**12.7** Handling conflicting or duplicated passages](QA-12.7-conflicting-and-duplicate-passages.md)
+- [**12.8** Streaming answers while retrieval is still finishing](QA-12.8-streaming-with-pending-retrieval.md)
+- [**12.9** Using prompt caching to cut cost for stable prefixes](QA-12.9-prompt-caching-for-rag.md)
 
 ### Chapter 13: Your First End-to-End RAG System
 
-- **13.1** Toy version: a few documents, in-memory search, one prompt
-- **13.2** Wiring the pipeline: ingest → chunk → embed → index → retrieve → prompt → generate
-- **13.3** Framework vs no-framework builds; orchestration libraries (LangChain, LlamaIndex, LangGraph, and others — current feature sets to be checked at writing time)
-- **13.4** A minimal test harness: ten questions with known answers
-- **13.5** The first failure autopsy: reading what was retrieved before blaming the model
-- **13.6** Where Naive RAG breaks: poor recall, low precision, context fragmentation, multi-hop questions (the motivation for Part 2)
+[Chapter 13 guide](QA-13-your-first-end-to-end-rag-system.md)
+
+- [**13.1** Toy version: a few documents, in-memory search, one prompt](QA-13.1-small-in-memory-rag.md)
+- [**13.2** Wiring the pipeline: ingest → chunk → embed → index → retrieve → prompt → generate](QA-13.2-wiring-the-rag-pipeline.md)
+- [**13.3** Framework vs no-framework builds; orchestration libraries (LangChain, LlamaIndex, LangGraph, and others — current feature sets to be checked at writing time)](QA-13.3-frameworks-and-orchestration.md)
+- [**13.4** A minimal test harness: ten questions with known answers](QA-13.4-ten-question-test-harness.md)
+- [**13.5** The first failure autopsy: reading what was retrieved before blaming the model](QA-13.5-first-failure-autopsy.md)
+- [**13.6** Where Naive RAG breaks: poor recall, low precision, context fragmentation, multi-hop questions (the motivation for Part 2)](QA-13.6-where-naive-rag-breaks.md)
 
 ---
 
