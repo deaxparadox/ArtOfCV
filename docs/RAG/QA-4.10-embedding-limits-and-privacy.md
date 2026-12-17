@@ -81,7 +81,7 @@ Alder gets two policies whose bodies differ only in “may” versus “may not.
 
 **Solution.** Establish which policy version and scope govern the order. Preserve the exact sentence and check its polarity and any conditions. Use an explicit rule if the governing policy is represented structurally. If the sources genuinely conflict and applicability cannot be established, report the conflict or ask for clarification.
 
-Alder now has several ways to find evidence and a way to test where each fails. The quality of the eventual answer depends on the retriever, the constraints that determine what it can return, and the generator’s handling of the evidence. [Chapter 5](README.md#chapter-5-what-rag-is-and-what-it-is-not) brings those components together.
+Alder now has several ways to find evidence and a way to test where each fails. The quality of the eventual answer depends on the retriever, the constraints that determine what it can return, and the generator’s handling of the evidence. [Chapter 5](QA-5-what-rag-is.md) brings those components together.
 
 ## Sources
 

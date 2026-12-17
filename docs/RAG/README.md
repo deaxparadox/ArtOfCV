@@ -87,16 +87,18 @@
 
 ### Chapter 5: What RAG Is, and What It Is Not
 
-- **5.1** The definition: coupling a generator with a non-parametric retrieval module so answers are conditioned on fetched evidence
-- **5.2** The probabilistic view: answer likelihood as a sum over retrieved documents (P(y|x) = Σ P(y|x,d)·P(d|x))
-- **5.3** The three core modules: retriever, (optional) augmentation/organizer, generator
-- **5.4** Origins: retrieval-augmented language models in research (REALM, the original RAG paper, RETRO) and how they differ from today's prompt-based RAG
-- **5.5** Why RAG: factual grounding, freshness, traceability/citations, private data, no retraining for each update
-- **5.6** RAG vs fine-tuning vs long-context prompting vs tool use vs plain search: a decision table
-- **5.7** Paradigm progression: Naive RAG → Advanced RAG (pre-retrieval, retrieval, post-retrieval optimization) → Modular RAG → Graph RAG → Agentic RAG
-- **5.8** The workflow phases: indexing, search/retrieval, prompting/augmentation, generation
-- **5.9** When *not* to use RAG
-- **5.10** Reading the map: how this book's parts line up with the pipeline
+[Chapter 5 guide](QA-5-what-rag-is.md)
+
+- **5.1** [The definition: coupling a generator with a non-parametric retrieval module so answers are conditioned on fetched evidence](QA-5.1-rag-definition.md)
+- **5.2** [The probabilistic view: answer likelihood as a sum over retrieved documents (P(y|x) = Σ P(y|x,d)·P(d|x))](QA-5.2-probabilistic-rag.md)
+- **5.3** [The three core modules: retriever, (optional) augmentation/organizer, generator](QA-5.3-core-rag-modules.md)
+- **5.4** [Origins: retrieval-augmented language models in research (REALM, the original RAG paper, RETRO) and how they differ from today's prompt-based RAG](QA-5.4-origins-of-rag.md)
+- **5.5** [Why RAG: factual grounding, freshness, traceability/citations, private data, no retraining for each update](QA-5.5-why-use-rag.md)
+- **5.6** [RAG vs fine-tuning vs long-context prompting vs tool use vs plain search: a decision table](QA-5.6-choosing-rag-or-alternatives.md)
+- **5.7** [Paradigm progression: Naive RAG → Advanced RAG (pre-retrieval, retrieval, post-retrieval optimization) → Modular RAG → Graph RAG → Agentic RAG](QA-5.7-rag-architecture-paradigms.md)
+- **5.8** [The workflow phases: indexing, search/retrieval, prompting/augmentation, generation](QA-5.8-rag-workflow-phases.md)
+- **5.9** [When *not* to use RAG](QA-5.9-when-to-skip-rag.md)
+- **5.10** [Reading the map: how this book's parts line up with the pipeline](QA-5.10-reading-the-roadmap.md)
 
 ---
 
@@ -104,44 +106,52 @@
 
 ### Chapter 6: Data Sources and Ingestion
 
-- **6.1** Source types: PDFs, HTML/web pages, Office files, wikis, tickets, chat logs, email, code repositories, databases, APIs, audio/video transcripts
-- **6.2** Connectors, crawlers, and sync strategies (full vs incremental)
-- **6.3** Parsing: text-layer extraction vs OCR vs layout-aware parsing; tables, headers/footers, multi-column pages, figures
-- **6.4** Cleaning: boilerplate removal, encoding problems, de-duplication and near-duplicate detection
-- **6.5** Document identity: stable IDs, versions, source URLs, timestamps
-- **6.6** Quality gates: what to reject at the door, ingestion logs, quarantine for bad files
-- **6.7** Why "garbage in, garbage retrieved" is the dominant failure in practice
+[Chapter 6 guide](QA-6-data-sources-and-ingestion.md)
+
+- **6.1** [Source types: PDFs, HTML/web pages, Office files, wikis, tickets, chat logs, email, code repositories, databases, APIs, audio/video transcripts](QA-6.1-data-sources.md)
+- **6.2** [Connectors, crawlers, and sync strategies (full vs incremental)](QA-6.2-connectors-and-sync.md)
+- **6.3** [Parsing: text-layer extraction vs OCR vs layout-aware parsing; tables, headers/footers, multi-column pages, figures](QA-6.3-document-parsing.md)
+- **6.4** [Cleaning: boilerplate removal, encoding problems, de-duplication and near-duplicate detection](QA-6.4-cleaning-and-deduplication.md)
+- **6.5** [Document identity: stable IDs, versions, source URLs, timestamps](QA-6.5-document-identity-and-versioning.md)
+- **6.6** [Quality gates: what to reject at the door, ingestion logs, quarantine for bad files](QA-6.6-ingestion-quality-gates.md)
+- **6.7** [Why "garbage in, garbage retrieved" is the dominant failure in practice](QA-6.7-debugging-ingestion-failures.md)
 
 ### Chapter 7: Chunking
 
-- **7.1** Why chunk at all: embedding input limits, retrieval granularity, noise vs context
-- **7.2** Strategies: fixed-size, recursive/separator-based, sentence-based, token-aware, semantic (breakpoint-based), structure-aware (headings, sections, tables), hierarchical (parent-child), proposition-level, late chunking
-- **7.3** Chunk size and overlap trade-offs; how optimal size depends on dataset and embedding model
-- **7.4** Chunks with lost context: the "which company, which quarter?" problem
-- **7.5** Chunk enrichment: titles, section paths, summaries, generated context (preview of Chapter 18)
-- **7.6** Chunking tables, code, slides, transcripts, and conversational data
-- **7.7** Measuring chunking quality: recall vs wasted tokens
-- **7.8** Common mistakes: blind character cuts, ignoring document structure
+[Chapter 7 guide](QA-7-chunking.md)
+
+- **7.1** [Why chunk at all: embedding input limits, retrieval granularity, noise vs context](QA-7.1-why-chunk-documents.md)
+- **7.2** [Strategies: fixed-size, recursive/separator-based, sentence-based, token-aware, semantic (breakpoint-based), structure-aware (headings, sections, tables), hierarchical (parent-child), proposition-level, late chunking](QA-7.2-chunking-strategies.md)
+- **7.3** [Chunk size and overlap trade-offs; how optimal size depends on dataset and embedding model](QA-7.3-chunk-size-and-overlap.md)
+- **7.4** [Chunks with lost context: the "which company, which quarter?" problem](QA-7.4-lost-chunk-context.md)
+- **7.5** [Chunk enrichment: titles, section paths, summaries, generated context (preview of Chapter 18)](QA-7.5-chunk-enrichment.md)
+- **7.6** [Chunking tables, code, slides, transcripts, and conversational data](QA-7.6-chunking-structured-sources.md)
+- **7.7** [Measuring chunking quality: recall vs wasted tokens](QA-7.7-measuring-chunking-quality.md)
+- **7.8** [Common mistakes: blind character cuts, ignoring document structure](QA-7.8-chunking-mistakes-and-checks.md)
 
 ### Chapter 8: Metadata, Schema, and Index Design
 
-- **8.1** What to store with each chunk: text, source, section, page, author, date, language, doc type, version, permissions
-- **8.2** Chunk lineage: chunk → parent section → document
-- **8.3** Metadata for filtering vs metadata for display vs metadata for ranking
-- **8.4** Designing for access patterns: which filters will queries need?
-- **8.5** Handling updates and deletes: chunk IDs, tombstones, re-indexing
-- **8.6** Namespaces, collections, and multi-index layouts
+[Chapter 8 guide](QA-8-metadata-schema-and-index-design.md)
+
+- [**8.1** What to store with each chunk: text, source, section, page, author, date, language, doc type, version, permissions](QA-8.1-what-to-store-with-each-chunk.md)
+- [**8.2** Chunk lineage: chunk → parent section → document](QA-8.2-chunk-lineage.md)
+- [**8.3** Metadata for filtering vs metadata for display vs metadata for ranking](QA-8.3-filter-display-and-ranking-metadata.md)
+- [**8.4** Designing for access patterns: which filters will queries need?](QA-8.4-designing-for-access-patterns.md)
+- [**8.5** Handling updates and deletes: chunk IDs, tombstones, re-indexing](QA-8.5-updates-and-deletes.md)
+- [**8.6** Namespaces, collections, and multi-index layouts](QA-8.6-namespaces-collections-and-multi-index-layouts.md)
 
 ### Chapter 9: Embedding Models in Practice
 
-- **9.1** Choosing a model: quality, dimension, context length, language coverage, latency, cost, licence
-- **9.2** Hosted API vs open-weight self-hosted models
-- **9.3** Query vs document encoding (asymmetric search, instruction/prefix conventions)
-- **9.4** Batch embedding at scale; caching embeddings; handling rate limits
-- **9.5** Evaluating candidates on *your* data rather than only on public leaderboards
-- **9.6** Domain adaptation and fine-tuning embeddings (preview of Chapter 27)
-- **9.7** Long-context embedders and what they change about chunking
-- **9.8** Model upgrades: why changing the embedding model means re-embedding the corpus, and how to migrate safely
+[Chapter 9 guide](QA-9-embedding-models-in-practice.md)
+
+- [**9.1** Choosing a model: quality, dimension, context length, language coverage, latency, cost, licence](QA-9.1-choosing-an-embedding-model.md)
+- [**9.2** Hosted API vs open-weight self-hosted models](QA-9.2-hosted-vs-self-hosted.md)
+- [**9.3** Query vs document encoding (asymmetric search, instruction/prefix conventions)](QA-9.3-query-vs-document-encoding.md)
+- [**9.4** Batch embedding at scale; caching embeddings; handling rate limits](QA-9.4-batching-caching-and-rate-limits.md)
+- [**9.5** Evaluating candidates on *your* data rather than only on public leaderboards](QA-9.5-evaluating-embedding-candidates.md)
+- [**9.6** Domain adaptation and fine-tuning embeddings (preview of Chapter 27)](QA-9.6-domain-adaptation-and-fine-tuning.md)
+- [**9.7** Long-context embedders and what they change about chunking](QA-9.7-long-context-embedders.md)
+- [**9.8** Model upgrades: why changing the embedding model means re-embedding the corpus, and how to migrate safely](QA-9.8-migrating-embedding-models.md)
 
 ### Chapter 10: Vector Stores and Approximate Nearest-Neighbour Search
 
