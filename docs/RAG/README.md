@@ -209,46 +209,54 @@
 
 ### Chapter 14: Query Transformation and Routing
 
-- **14.1** Why user queries are bad search queries: vague, conversational, multi-part
-- **14.2** Query rewriting and conversational query condensation (making a follow-up standalone)
-- **14.3** Query expansion and multi-query generation with result fusion
-- **14.4** HyDE (hypothetical document embeddings) and when it helps or hurts
-- **14.5** Step-back prompting and query abstraction
-- **14.6** Query decomposition for multi-part and multi-hop questions
-- **14.7** Self-querying / text-to-filter: turning natural language into metadata filters
-- **14.8** Routing: which index, which retriever, which source, or no retrieval at all
-- **14.9** Query-complexity classifiers and lightweight routers
-- **14.10** Cost and latency of query-side LLM calls
+[Chapter 14 guide](QA-14-query-transformation-and-routing.md)
+
+- **14.1** [Why user queries are bad search queries: vague, conversational, multi-part](QA-14.1-why-user-queries-are-bad-search-queries.md)
+- **14.2** [Query rewriting and conversational query condensation (making a follow-up standalone)](QA-14.2-query-rewriting-and-condensation.md)
+- **14.3** [Query expansion and multi-query generation with result fusion](QA-14.3-query-expansion-and-result-fusion.md)
+- **14.4** [HyDE (hypothetical document embeddings) and when it helps or hurts](QA-14.4-hypothetical-document-embeddings.md)
+- **14.5** [Step-back prompting and query abstraction](QA-14.5-step-back-prompting.md)
+- **14.6** [Query decomposition for multi-part and multi-hop questions](QA-14.6-query-decomposition.md)
+- **14.7** [Self-querying / text-to-filter: turning natural language into metadata filters](QA-14.7-self-querying.md)
+- **14.8** [Routing: which index, which retriever, which source, or no retrieval at all](QA-14.8-routing.md)
+- **14.9** [Query-complexity classifiers and lightweight routers](QA-14.9-query-complexity-classifiers.md)
+- **14.10** [Cost and latency of query-side LLM calls](QA-14.10-cost-and-latency-of-query-side-calls.md)
 
 ### Chapter 15: Sparse, Dense, and Hybrid Retrieval
 
-- **15.1** Sparse lexical retrieval (BM25) vs dense semantic retrieval: complementary failure modes
-- **15.2** Learned sparse representations `[Unverified]` (verify specific model names when writing the chapter)
-- **15.3** Hybrid search: running both and merging
-- **15.4** Rank fusion: reciprocal rank fusion (RRF), weighted score fusion, score normalization problems
-- **15.5** Tuning the dense/sparse balance
-- **15.6** Contextual BM25 (preview of Chapter 18)
-- **15.7** Multi-stage retrieval: wide first stage, narrow later stages
-- **15.8** Evaluating hybrid vs single-method retrieval on your own data
+[Chapter 15 guide](QA-15-sparse-dense-and-hybrid-retrieval.md)
+
+- **15.1** [Sparse lexical retrieval (BM25) vs dense semantic retrieval: complementary failure modes](QA-15.1-sparse-and-dense-failure-modes.md)
+- **15.2** [Learned sparse representations: term weighting and expansion (SPLADE)](QA-15.2-learned-sparse-representations.md)
+- **15.3** [Hybrid search: running both and merging](QA-15.3-hybrid-search.md)
+- **15.4** [Rank fusion: reciprocal rank fusion (RRF), weighted score fusion, score normalization problems](QA-15.4-rank-and-score-fusion.md)
+- **15.5** [Tuning the dense/sparse balance](QA-15.5-tuning-the-dense-sparse-balance.md)
+- **15.6** [Contextual BM25 (preview of Chapter 18)](QA-15.6-contextual-bm25-preview.md)
+- **15.7** [Multi-stage retrieval: wide first stage, narrow later stages](QA-15.7-multi-stage-retrieval.md)
+- **15.8** [Evaluating hybrid vs single-method retrieval on your own data](QA-15.8-evaluating-hybrid-retrieval.md)
 
 ### Chapter 16: Reranking and Context Refinement
 
-- **16.1** Bi-encoder first stage vs cross-encoder reranking: what "jointly attends to query and passage" buys
-- **16.2** LLM-based rerankers (pointwise, pairwise, listwise)
-- **16.3** Typical funnel: retrieve a wide candidate set, rerank to a small final set
-- **16.4** Context filtering and compression: dropping irrelevant sentences, summarizing passages
-- **16.5** Post-retrieval de-duplication and diversification
-- **16.6** Reordering for the generator
-- **16.7** Cost/latency/quality trade-offs and when reranking is not worth it
+[Chapter 16 guide](QA-16-reranking-and-context-refinement.md)
+
+- **16.1** [Bi-encoder first stage vs cross-encoder reranking: what "jointly attends to query and passage" buys](QA-16.1-bi-encoder-vs-cross-encoder-reranking.md)
+- **16.2** [LLM-based rerankers (pointwise, pairwise, listwise)](QA-16.2-llm-based-rerankers.md)
+- **16.3** [Typical funnel: retrieve a wide candidate set, rerank to a small final set](QA-16.3-the-retrieval-funnel.md)
+- **16.4** [Context filtering and compression: dropping irrelevant sentences, summarizing passages](QA-16.4-context-filtering-and-compression.md)
+- **16.5** [Post-retrieval de-duplication and diversification](QA-16.5-deduplication-and-diversification.md)
+- **16.6** [Reordering for the generator](QA-16.6-reordering-for-the-generator.md)
+- **16.7** [Cost/latency/quality trade-offs and when reranking is not worth it](QA-16.7-when-reranking-is-not-worth-it.md)
 
 ### Chapter 17: Late Interaction and Multi-Vector Retrieval
 
-- **17.1** ColBERT: one vector per token, MaxSim scoring, offline document encoding with fine-grained online matching
-- **17.2** Why late interaction sits between bi-encoders and cross-encoders
-- **17.3** Storage and memory costs; compression and pooling tricks
-- **17.4** Vector-database support challenges for multi-vector data
-- **17.5** Two-stage designs: cheap single-vector first stage, late-interaction second stage
-- **17.6** Extending late interaction to images and pages (preview of Chapter 22)
+[Chapter 17 guide](QA-17-late-interaction-and-multi-vector-retrieval.md)
+
+- **17.1** [ColBERT: one vector per token, MaxSim scoring, offline document encoding with fine-grained online matching](QA-17.1-colbert-and-maxsim.md)
+- **17.2** [Why late interaction sits between bi-encoders and cross-encoders](QA-17.2-between-bi-encoders-and-cross-encoders.md)
+- **17.3** [Storage and memory costs; compression and pooling tricks](QA-17.3-storage-compression-and-pooling.md)
+- **17.4** [Vector-database support challenges for multi-vector data](QA-17.4-multi-vector-database-support.md)
+- **17.5** [Two-stage designs: cheap single-vector first stage, late-interaction second stage](QA-17.5-two-stage-late-interaction.md)
+- **17.6** [Extending late interaction to images and pages (preview of Chapter 22)](QA-17.6-late-interaction-for-pages.md)
 
 ### Chapter 18: Contextual Retrieval
 
