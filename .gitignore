@@ -1,0 +1,9 @@
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Virtual environments, including downloaded models and tokenizer caches
+.venv/
+
+# Local secrets
+.env
