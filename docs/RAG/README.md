@@ -339,12 +339,14 @@
 
 ### Chapter 24: Grounding, Citations, and Attribution
 
-- **24.1** Faithfulness (supported by context) vs correctness (true in the world): they are different
-- **24.2** Attribution methods: inline citations, quote extraction, sentence-level source links
-- **24.3** Citation precision and recall
-- **24.4** Post-hoc verification of answers against retrieved evidence
-- **24.5** Abstention: when to say "I don't know"
-- **24.6** Designing UIs that let users verify sources
+[Chapter 24 guide](QA-24-grounding-citations-and-attribution.md)
+
+- **24.1** [Faithfulness (supported by context) vs correctness (true in the world): they are different](QA-24.1-faithfulness-vs-correctness.md)
+- **24.2** [Attribution methods: inline citations, quote extraction, sentence-level source links](QA-24.2-attribution-methods.md)
+- **24.3** [Citation precision and recall](QA-24.3-citation-precision-and-recall.md)
+- **24.4** [Post-hoc verification of answers against retrieved evidence](QA-24.4-post-hoc-verification.md)
+- **24.5** [Abstention: when to say "I don't know"](QA-24.5-abstention.md)
+- **24.6** [Designing UIs that let users verify sources](QA-24.6-verification-interfaces.md)
 
 ### Chapter 25: Self-Reflective and Corrective RAG
 
