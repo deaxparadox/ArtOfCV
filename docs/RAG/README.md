@@ -311,14 +311,16 @@
 
 ### Chapter 22: Multimodal RAG
 
-- **22.1** Documents are visual: tables, figures, layout, fonts
-- **22.2** Pipeline approach: OCR + layout parsing + captioning, then text retrieval
-- **22.3** Vision-language approach: embedding page images directly (ColPali-style multi-vector page embeddings; the ViDoRe benchmark)
-- **22.4** Cross-modal embeddings (CLIP-style) for image, audio, and text in one space
-- **22.5** Retrieval for images, charts, video, audio, and code
-- **22.6** Passing images to multimodal generators; grounding answers in figures
-- **22.7** Indexing cost, storage, latency
-- **22.8** Security: multimodal embedding poisoning (preview of Chapter 51)
+[Chapter 22 guide](QA-22-multimodal-rag.md)
+
+- **22.1** [Documents are visual: tables, figures, layout, fonts](QA-22.1-documents-are-visual.md)
+- **22.2** [Pipeline approach: OCR + layout parsing + captioning, then text retrieval](QA-22.2-the-pipeline-approach.md)
+- **22.3** [Vision-language approach: embedding page images directly (ColPali-style multi-vector page embeddings; the ViDoRe benchmark)](QA-22.3-the-vision-language-approach.md)
+- **22.4** [Cross-modal embeddings (CLIP-style) for image, audio, and text in one space](QA-22.4-cross-modal-embeddings.md)
+- **22.5** [Retrieval for images, charts, video, audio, and code](QA-22.5-images-charts-video-audio-and-code.md)
+- **22.6** [Passing images to multimodal generators; grounding answers in figures](QA-22.6-passing-images-to-generators.md)
+- **22.7** [Indexing cost, storage, latency](QA-22.7-indexing-cost-storage-and-latency.md)
+- **22.8** [Security: multimodal embedding poisoning (preview of Chapter 51)](QA-22.8-multimodal-poisoning.md)
 
 ### Chapter 23: Long Context, Memory, and RAG Together
 
