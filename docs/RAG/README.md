@@ -324,12 +324,14 @@
 
 ### Chapter 23: Long Context, Memory, and RAG Together
 
-- **23.1** RAG vs long-context prompting: accuracy, cost, latency, and where each wins
-- **23.2** Routing between RAG and long context based on model confidence (self-route style)
-- **23.3** Context compression and selective inclusion
-- **23.4** "Retrieve well, then decide how much context the model needs"
-- **23.5** Caching strategies when documents are stable
-- **23.6** Conversation memory vs document retrieval
+[Chapter 23 guide](QA-23-long-context-memory-and-rag.md)
+
+- **23.1** [RAG vs long-context prompting: accuracy, cost, latency, and where each wins](QA-23.1-rag-vs-long-context.md)
+- **23.2** [Routing between RAG and long context based on model confidence (self-route style)](QA-23.2-self-routing.md)
+- **23.3** [Context compression and selective inclusion](QA-23.3-compression-and-selective-inclusion.md)
+- **23.4** ["Retrieve well, then decide how much context the model needs"](QA-23.4-retrieve-then-decide-how-much.md)
+- **23.5** [Caching strategies when documents are stable](QA-23.5-caching-stable-documents.md)
+- **23.6** [Conversation memory vs document retrieval](QA-23.6-conversation-memory-vs-documents.md)
 
 ---
 
