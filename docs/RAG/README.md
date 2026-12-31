@@ -260,46 +260,54 @@
 
 ### Chapter 18: Contextual Retrieval
 
-- **18.1** The problem: a chunk that does not say which company, product, or time period it belongs to
-- **18.2** Contextual Embeddings: a short, LLM-generated, chunk-specific preamble (on the order of tens of tokens) prepended before embedding
-- **18.3** Contextual BM25: the same preamble used when building the keyword index
-- **18.4** Published results: retrieval failure reduced by 35% (embeddings only), 49% (with BM25), 67% (with reranking added) in Anthropic's reported tests
-- **18.5** Using prompt caching to make per-chunk context generation affordable
-- **18.6** Implementation considerations: chunk boundaries, embedding model choice, custom context prompts, number of chunks passed to the generator
-- **18.7** When a simple long prompt is better than building an index
-- **18.8** Comparison with chunk summaries, titles, and hypothetical-question indexing
+[Chapter 18 guide](QA-18-contextual-retrieval.md)
+
+- **18.1** [The problem: a chunk that does not say which company, product, or time period it belongs to](QA-18.1-chunks-that-lost-their-owner.md)
+- **18.2** [Contextual Embeddings: a short, LLM-generated, chunk-specific preamble (on the order of tens of tokens) prepended before embedding](QA-18.2-contextual-embeddings.md)
+- **18.3** [Contextual BM25: the same preamble used when building the keyword index](QA-18.3-contextual-bm25.md)
+- **18.4** [Published results: retrieval failure reduced by 35% (embeddings only), 49% (with BM25), 67% (with reranking added) in Anthropic's reported tests](QA-18.4-reading-the-published-results.md)
+- **18.5** [Using prompt caching to make per-chunk context generation affordable](QA-18.5-prompt-caching-for-context-generation.md)
+- **18.6** [Implementation considerations: chunk boundaries, embedding model choice, custom context prompts, number of chunks passed to the generator](QA-18.6-implementation-considerations.md)
+- **18.7** [When a simple long prompt is better than building an index](QA-18.7-when-a-long-prompt-is-better.md)
+- **18.8** [Comparison with chunk summaries, titles, and hypothetical-question indexing](QA-18.8-titles-summaries-and-questions.md)
 
 ### Chapter 19: Hierarchical, Tree-Based, and Multi-Granularity Retrieval
 
-- **19.1** Small-to-big / parent-document retrieval
-- **19.2** Multi-level indexes: document summaries → section summaries → chunks
-- **19.3** Tree-structured retrieval (RAPTOR-style recursive summarization)
-- **19.4** Document-structure-aware navigation (headings, tables of contents)
-- **19.5** Choosing granularity per query type
-- **19.6** Index-time cost vs query-time benefit
+[Chapter 19 guide](QA-19-hierarchical-retrieval.md)
+
+- **19.1** [Small-to-big / parent-document retrieval](QA-19.1-small-to-big-retrieval.md)
+- **19.2** [Multi-level indexes: document summaries → section summaries → chunks](QA-19.2-multi-level-indexes.md)
+- **19.3** [Tree-structured retrieval (RAPTOR-style recursive summarization)](QA-19.3-raptor-tree-retrieval.md)
+- **19.4** [Document-structure-aware navigation (headings, tables of contents)](QA-19.4-structure-aware-navigation.md)
+- **19.5** [Choosing granularity per query type](QA-19.5-choosing-granularity.md)
+- **19.6** [Index-time cost vs query-time benefit](QA-19.6-index-cost-versus-query-benefit.md)
 
 ### Chapter 20: Structured Data, Tables, and Multi-Source Retrieval
 
-- **20.1** Retrieval over relational data: text-to-SQL as a retriever
-- **20.2** Tables inside documents: serialization choices, row/column retrieval
-- **20.3** Knowledge bases, APIs, and search engines as heterogeneous sources
-- **20.4** Source routing and federated retrieval; merging results from different systems
-- **20.5** Combining structured and unstructured evidence in one answer
-- **20.6** Guardrails for generated queries (read-only access, validation, timeouts)
+[Chapter 20 guide](QA-20-structured-data-tables-and-multi-source-retrieval.md)
+
+- **20.1** [Retrieval over relational data: text-to-SQL as a retriever](QA-20.1-text-to-sql-as-a-retriever.md)
+- **20.2** [Tables inside documents: serialization choices, row/column retrieval](QA-20.2-tables-inside-documents.md)
+- **20.3** [Knowledge bases, APIs, and search engines as heterogeneous sources](QA-20.3-heterogeneous-sources.md)
+- **20.4** [Source routing and federated retrieval; merging results from different systems](QA-20.4-source-routing-and-federated-retrieval.md)
+- **20.5** [Combining structured and unstructured evidence in one answer](QA-20.5-combining-structured-and-unstructured-evidence.md)
+- **20.6** [Guardrails for generated queries (read-only access, validation, timeouts)](QA-20.6-guardrails-for-generated-queries.md)
 
 ### Chapter 21: GraphRAG
 
-- **21.1** Why flat chunk retrieval struggles: relationships across documents, global "what are the main themes?" questions, multi-hop reasoning
-- **21.2** The three-stage workflow: Graph-Based Indexing → Graph-Guided Retrieval → Graph-Enhanced Generation
-- **21.3** Building graphs from text: entity and relation extraction, triples, deduplication/entity resolution
-- **21.4** Graph structures: knowledge graphs, document graphs, hierarchical/community graphs
-- **21.5** Community detection and community summaries for query-focused summarization
-- **21.6** Retrieval over graphs: entity linking, neighbourhood expansion, path and subgraph retrieval, graph traversal, embedding-based matching, graph neural network encoders
-- **21.7** Integrating graph evidence into prompts: serializing nodes, triples, paths, subgraphs
-- **21.8** Graph databases and query languages (what to review when writing)
-- **21.9** Domain-specific GraphRAG (biomedical, enterprise, scientific)
-- **21.10** Costs: LLM calls at indexing time, graph maintenance, update difficulty
-- **21.11** Benchmarks and when GraphRAG is overkill
+[Chapter 21 guide](QA-21-graphrag.md)
+
+- **21.1** [Why flat chunk retrieval struggles: relationships across documents, global "what are the main themes?" questions, multi-hop reasoning](QA-21.1-why-flat-retrieval-struggles.md)
+- **21.2** [The three-stage workflow: Graph-Based Indexing → Graph-Guided Retrieval → Graph-Enhanced Generation](QA-21.2-the-three-stage-workflow.md)
+- **21.3** [Building graphs from text: entity and relation extraction, triples, deduplication/entity resolution](QA-21.3-building-graphs-from-text.md)
+- **21.4** [Graph structures: knowledge graphs, document graphs, hierarchical/community graphs](QA-21.4-graph-structures.md)
+- **21.5** [Community detection and community summaries for query-focused summarization](QA-21.5-community-detection-and-summaries.md)
+- **21.6** [Retrieval over graphs: entity linking, neighbourhood expansion, path and subgraph retrieval, graph traversal, embedding-based matching, graph neural network encoders](QA-21.6-retrieval-over-graphs.md)
+- **21.7** [Integrating graph evidence into prompts: serializing nodes, triples, paths, subgraphs](QA-21.7-graph-evidence-in-prompts.md)
+- **21.8** [Graph databases and query languages (what to review when writing)](QA-21.8-graph-databases-and-query-languages.md)
+- **21.9** [Domain-specific GraphRAG (biomedical, enterprise, scientific)](QA-21.9-domain-specific-graphrag.md)
+- **21.10** [Costs: LLM calls at indexing time, graph maintenance, update difficulty](QA-21.10-costs.md)
+- **21.11** [Benchmarks and when GraphRAG is overkill](QA-21.11-benchmarks-and-overkill.md)
 
 ### Chapter 22: Multimodal RAG
 
